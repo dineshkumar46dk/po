@@ -1328,6 +1328,62 @@ const caseStudyData = {
     ],
     quote: '"A warm and authentic coffee pouch design crafted to connect Brew Hive\'s visual identity with a premium retail product experience."'
   },
+  'yazra-styles': {
+    title: 'Yazra Styles — Clothing Brand Logo & Identity',
+    category: 'Logo & Brand Identity',
+    client: 'Johnny Depp',
+    year: '2026',
+    deliverables: 'Logo Design, Brand Mark, Monogram System, Apparel Hangtag Mockup, Fashion Branding',
+    img: './assets/images/yazra-styles.jpg',
+    overview: 'Yazra Styles is a modern luxury clothing and fashion brand founded by Johnny Depp. The visual identity was designed to evoke high-end elegance, modern street luxury, and timeless apparel craftsmanship. The logo features a sophisticated geometric interlocking "YS" monogram printed in matte metallic silver foil on premium textured leather hangtags and fashion garments.',
+    problem: 'Yazra Styles required a bold, timeless, and versatile brand identity that commands attention in the luxury clothing and modern streetwear industry. The challenge was to create an interlocking monogram combining the brand initials into a sleek geometric emblem that scales seamlessly across apparel tags, woven labels, metallic buttons, embroidery, and digital lookbooks.',
+    solution: 'We engineered a futuristic yet refined interlocking "Y" and "S" geometric monogram paired with clean contemporary uppercase typography. The monochromatic black-and-silver identity brings out pure luxury, leather craftsmanship, and minimalist fashion elegance across all apparel applications.',
+    designElements: [
+      { icon: 'ri-t-shirt-fill', title: 'Geometric YS Monogram', desc: 'Interlocking geometric lines forming a modern Y and S monogram that symbolizes unity, style, and structure.' },
+      { icon: 'ri-price-tag-3-fill', title: 'Luxury Leather Hangtag', desc: 'Debossed and silver foil-stamped on heavy black textured leather for a tactile, executive unboxing experience.' },
+      { icon: 'ri-palette-fill', title: 'Metallic Silver & Obsidian Black', desc: 'A minimalist high-fashion palette communicating prestige, authority, and modern luxury aesthetics.' },
+      { icon: 'ri-font-size-2', title: 'Clean Modern Typography', desc: 'Bold, spaced sans-serif typography for "YAZRA STYLES" providing maximum legibility and architectural balance.' },
+      { icon: 'ri-vip-diamond-fill', title: 'Scalable Fashion Identity', desc: 'Optimized for diverse apparel applications including metal hardware, woven labels, embroidery, and digital campaigns.' }
+    ],
+    metrics: [
+      'Client: Johnny Depp',
+      'Year: 2026',
+      'Exclusively created for Logo & Brand Identity',
+      'Category: Luxury Clothing & Apparel Branding',
+      'Interlocking "YS" Geometric Monogram System',
+      'Apparel & Hardware Ready: Tags, Woven Labels, Metal Badges, & Embroidery'
+    ],
+    quote: '"Modern minimalism meets timeless streetwear luxury — An iconic mark crafted to define the next generation of apparel excellence."'
+  },
+  'zaafraan-biryani': {
+    title: 'Zaafraan Biryani — Logo & Brand Identity',
+    category: 'Logo & Brand Identity',
+    client: 'Anish',
+    year: '2026',
+    deliverables: 'Logo Design, Brand Mark, Food Branding & Visual Identity, Mockup Presentation',
+    img: './assets/images/zaafraan-biryani.jpg',
+    overview: 'Zaafraan Biryani is a luxury culinary brand celebrating the heritage, royal legacy, and rich flavours of authentic Dum Biryani. Guided by the motto "A Royal Affair of Biryani", the brand identity was crafted to reflect the regal essence of royal dining, combining traditional Indian heritage motifs, royal handi imagery, saffron leaf accents, and bold royal maroon and gold typography.',
+    problem: 'Zaafraan Biryani needed an exquisite, regal, and mouth-watering brand identity that could stand out in the premium culinary and restaurant landscape. The challenge was to blend authentic royal tradition with modern culinary luxury, capturing the richness of saffron and the art of traditional slow-cooked dum biryani.',
+    solution: 'We developed a magnificent royal visual identity combining an ornate Mughal-inspired dome arch, a steaming traditional Handi pot symbol, a distinctive stylized "Z" adorned with saffron strands, a rich royal maroon and saffron-gold palette, and sophisticated serif typography to convey "A Royal Affair of Biryani".',
+    designElements: [
+      { icon: 'ri-restaurant-fill', title: 'Royal Handi & Steam Motifs', desc: 'Symbolizes the authentic slow-cooked dum cooking tradition and irresistible aromatic flavour.' },
+      { icon: 'ri-vip-crown-fill', title: 'Mughal Arch & Crest', desc: 'The architectural dome arch frames the logo, evoking royal heritage, elegance, and imperial tradition.' },
+      { icon: 'ri-plant-fill', title: 'Saffron & Mint Strands', desc: 'Embedded within the custom "Z" letterform, signifying pure saffron essence, authenticity, and natural freshness.' },
+      { icon: 'ri-palette-fill', title: 'Royal Maroon & Golden Palette', desc: 'Deep crimson maroon and saffron gold evoke warmth, appetite, richness, and luxury culinary dining.' },
+      { icon: 'ri-font-size-2', title: 'Regal Serif Typography', desc: 'Custom serif letterforms for Zaafraan paired with clean classic typography for "Biryani" and tagline.' },
+      { icon: 'ri-medal-fill', title: '“A Royal Affair of Biryani”', desc: 'Brand tagline highlighting the regal culinary feast and unforgettable dining experience.' }
+    ],
+    metrics: [
+      'Client: Anish',
+      'Year: 2026',
+      'Exclusively created for Logo & Brand Identity',
+      'Official Tagline: "A Royal Affair of Biryani"',
+      'One Brand, Six Different Looks presentation',
+      'Heritage Dum Handi with Saffron & Mint Botanical Integration',
+      'Optimized for restaurant fascias, dining packaging, takeaway boxes, & digital menus'
+    ],
+    quote: '"A Royal Affair of Biryani — A brand mark crafted to celebrate the timeless legacy, royal aroma, and rich culinary mastery of authentic Dum Biryani."'
+  },
   'brew-hive': {
     title: 'Brew Hive — Logo & Brand Identity',
     category: 'Logo & Brand Identity',
