@@ -1515,6 +1515,29 @@ const caseStudyData = {
     ],
     quote: '"A clean and vibrant logo bringing smart mobility, real-time tracking, and campus transit together in one recognizable mark."'
   },
+  'dk-portfolio-booklet': {
+    title: 'DK Designs Studio — Master Agency Portfolio Booklet',
+    category: 'Brand Guidelines & Studio Portfolio Booklet',
+    client: 'DK Designs Studio',
+    year: '2026',
+    deliverables: 'Brand Guidelines, Multi-page Booklet, Editorial Typography, Print & Digital Layout',
+    img: './assets/images/branding.png',
+    pdfUrl: './Dinesh_Kumar_Resume.pdf',
+    overview: 'A master showcase booklet presenting DK Designs Studio\'s creative design capabilities, brand identity projects, 3D interactive visuals, UI/UX case studies, and editorial print mastery.',
+    problem: 'Presenting a multi-disciplinary design studio across branding, digital UI/UX, and print required a unified, cohesive portfolio presentation booklet.',
+    solution: 'Curated a comprehensive booklet layout with luxury dark aesthetics, typography, structured project case studies, and high-impact visual presentations.',
+    designElements: [
+      { icon: 'ri-book-open-line', title: 'Editorial Grid System', desc: 'Modern multi-column layout optimized for print and digital reading.' },
+      { icon: 'ri-palette-fill', title: 'Luxury Color Scheme', desc: 'Deep violet, neon magenta, and clean metallic highlights.' },
+      { icon: 'ri-file-pdf-2-line', title: 'Full PDF Integration', desc: 'Complete high-resolution document ready for instant client presentation.' }
+    ],
+    metrics: [
+      'Comprehensive multi-page agency presentation',
+      'Editorial typography & layout mastery',
+      'Unified brand guidelines & case studies'
+    ],
+    quote: '"Designing With Purpose. Creating With Impact. Turning ideas into award-winning visual experiences."'
+  },
   'aetheria': {
     title: 'Aetheria Luxury Perfume',
     category: 'Branding & Packaging',
