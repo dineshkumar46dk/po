@@ -20,7 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initSmoothScrolling();
   initPortfolio();
+  initCardCarousels();
   initCaseStudyModal();
+  initContactModal();
   initSkills();
   initCounters();
   initTestimonials();
@@ -565,6 +567,7 @@ function initSmoothScrolling() {
   document.addEventListener('click', (e) => {
     const anchor = e.target.closest('a[href^="#"]');
     if (!anchor) return;
+    if (anchor.hasAttribute('data-contact-modal')) return;
 
     const targetId = anchor.getAttribute('href');
     if (!targetId || targetId === '#') {
@@ -597,31 +600,48 @@ function initPortfolio() {
 
   if (!filterBtns.length || !projectCards.length) return;
 
-  function updatePortfolioDisplay(filterValue) {
+  function updatePortfolioDisplay(filterValue, immediate = false) {
     projectCards.forEach(card => {
       const rawCategories = card.getAttribute('data-category') || '';
-      const categories = rawCategories.split(' ');
+      const categories = rawCategories.split(/\s+/).filter(Boolean);
       const isMatch = filterValue === 'all' || categories.includes(filterValue);
+
+      if (card._hideTimer) {
+        clearTimeout(card._hideTimer);
+        card._hideTimer = null;
+      }
 
       if (isMatch) {
         card.style.display = 'block';
         card.style.visibility = 'visible';
-        requestAnimationFrame(() => {
+        if (immediate) {
           card.classList.add('active');
           card.style.opacity = '1';
           card.style.transform = 'perspective(1000px) scale(1) translateY(0)';
           card.style.pointerEvents = 'auto';
-        });
+        } else {
+          requestAnimationFrame(() => {
+            card.classList.add('active');
+            card.style.opacity = '1';
+            card.style.transform = 'perspective(1000px) scale(1) translateY(0)';
+            card.style.pointerEvents = 'auto';
+          });
+        }
       } else {
         card.classList.remove('active');
         card.style.opacity = '0';
         card.style.transform = 'perspective(1000px) scale(0.92) translateY(20px)';
         card.style.pointerEvents = 'none';
-        setTimeout(() => {
-          if (!card.classList.contains('active')) {
-            card.style.display = 'none';
-          }
-        }, 350);
+        if (immediate) {
+          card.style.display = 'none';
+        } else {
+          card._hideTimer = setTimeout(() => {
+            if (!card.classList.contains('active')) {
+              card.style.display = 'none';
+            }
+            card._hideTimer = null;
+          }, 350);
+        }
       }
     });
   }
@@ -634,11 +654,11 @@ function initPortfolio() {
       btn.classList.add('active');
 
       const filterValue = btn.getAttribute('data-filter');
-      updatePortfolioDisplay(filterValue);
+      updatePortfolioDisplay(filterValue, false);
     });
   });
 
-  updatePortfolioDisplay('branding');
+  updatePortfolioDisplay('branding', true);
 }
 
 /* --------------------------------------------------------------------------
@@ -850,36 +870,91 @@ const caseStudyData = {
     ],
     quote: '"A strong career opportunity deserves a strong first impression — designed to attract the right people and represent the brand with confidence."'
   },
-  'ssg-loans-founder-story': {
-    title: 'SSG Loans — Founder Story Campaign',
-    category: 'Social Media Story Design & Brand Promotion',
-    client: 'Mohan Gurumurthy, Founder & CEO of SSG Loans',
+  'ssg-loans-home-renovation': {
+    title: 'SSG Loans — Home Renovation Loan Campaign',
+    category: 'Social Media Ad & Financial Campaign',
+    client: 'SSG Loans (Sri Sai Groups)',
     year: '2026',
-    deliverables: 'Instagram Story Design, Promotional Creative, Founder Spotlight, Event Communication, Photo Manipulation, Typography & Visual Composition',
-    img: './assets/images/ssg-loans-founder-story.jpg',
-    overview: 'This project was created as a social media story creative for SSG Loans, designed to promote an inspiring entrepreneurial journey and highlight the story behind the organisation\'s growth. The concept focuses on the journey from selling books to creating a ₹4,000+ crore legacy, presenting the founder\'s story as the central communication.',
-    problem: 'The key challenge was to communicate a powerful entrepreneurial journey while presenting important event information such as the date, time, venue, and speaker details without making the design feel overloaded. Since the creative was designed for social media, the information needed to be structured with a strong visual hierarchy so viewers could quickly understand the story, personality, and event details.',
-    solution: 'The design was developed around the established SSG Loans blue and orange brand language, creating a professional yet energetic corporate appearance. The founder\'s portrait was positioned as the primary visual focus, supported by a bold headline communicating the transformation from selling books to creating a ₹4,000+ crore legacy. The event details were arranged using clear icon-based sections.',
+    deliverables: 'Social Media Creative, Promotional Ad Design, Visual Compositing, Typography & Brand Communication',
+    img: './assets/images/ssg-loans-home-renovation.jpg',
+    overview: 'This social media promotional campaign for SSG Loans (Sri Sai Groups) was designed to showcase their Home Renovation Loan offering with warmth, aspiration, and immediate financial trust. Combining the "YOUR DREAM HOME IS WITHIN REACH!" headline with an uplifting family scene inside a modern living room, the creative connects emotionally with homeowners looking to upgrade their living spaces.',
+    problem: 'Financial and loan advertisements often appear overly formal or cluttered with text, making it difficult to capture emotional attention on fast-moving social media feeds while keeping contact channels clearly visible.',
+    solution: 'Built around SSG Loans\' signature royal blue and warm orange palette, the layout frames a joyful family seamlessly blended into a sunlit modern interior. Bold headline hierarchy, a clean white top header for the Sri Sai Groups logo, a clear "Home Renovation Loan" callout, and a high-contrast blue contact footer bar drive immediate inquiries.',
     designElements: [
-      { icon: 'ri-user-star-fill', title: 'Founder Spotlight', desc: 'The founder\'s portrait is used as the primary visual element, creating a strong human connection and giving the story a personal identity.' },
-      { icon: 'ri-line-chart-fill', title: 'Powerful Storytelling Headline', desc: 'The headline communicates the transformation from selling books to building a major business legacy, making the creative more engaging.' },
-      { icon: 'ri-trophy-fill', title: '₹4,000+ Crore Legacy Highlight', desc: 'The achievement is given strong visual emphasis to immediately communicate scale, success, credibility, and business growth.' },
-      { icon: 'ri-palette-fill', title: 'Blue & Orange Brand Palette', desc: 'The SSG Loans brand colours are used consistently throughout the design to strengthen brand recognition and maintain financial credibility.' },
-      { icon: 'ri-calendar-event-fill', title: 'Event Information System', desc: 'Date, time, venue, and speaker information are organised into individual sections with supporting icons, making the information easy to scan.' },
-      { icon: 'ri-contacts-book-2-fill', title: 'Corporate Contact Information', desc: 'Phone numbers, email address, and company location are clearly presented at the bottom, ensuring the creative works as a practical brand asset.' }
+      { icon: 'ri-home-heart-fill', title: 'Aspirational Family Visual', desc: 'Warm lifestyle imagery of a happy family inside a bright contemporary living space creates instant emotional resonance.' },
+      { icon: 'ri-text', title: 'High-Impact Headline Hierarchy', desc: 'The blue and orange "YOUR DREAM HOME IS WITHIN REACH!" headline anchors attention within the first glance.' },
+      { icon: 'ri-palette-fill', title: 'Brand Colour Consistency', desc: 'Royal blue and vibrant orange reflect SSG Loans\' corporate identity, balancing financial trust with approachable warmth.' },
+      { icon: 'ri-contacts-book-2-fill', title: 'Actionable Contact Footer', desc: 'Landline, mobile number, email, and Trichy office address are cleanly structured in the bottom bar for direct lead conversion.' }
     ],
     metrics: [
-      'Created a professional Instagram Story creative for SSG Loans',
-      'Combined brand storytelling with event promotion',
-      'Positioned the founder as the central focus of the campaign',
-      'Highlighted the ₹4,000+ crore business journey prominently',
-      'Maintained strong SSG Loans brand consistency',
-      'Created a professional founder-focused visual identity',
-      'Organised event information for quick social-media readability',
-      'Combined storytelling, personal branding, and business communication in one creative',
-      'Created a premium corporate visual suitable for digital promotion'
+      'Designed an engaging social media campaign poster for SSG Loans (Sri Sai Groups)',
+      'Paired lifestyle storytelling with clear "Home Renovation Loan" product positioning',
+      'Maintained strict SSG brand typography and blue-orange visual identity',
+      'Integrated complete contact and Trichy branch details for immediate inquiries'
     ],
-    quote: '"Every successful business has a story — this creative was designed to turn that journey into a powerful visual experience."'
+    quote: '"Make your dream of owning a beautiful home come true with SSG LOANS — designed to inspire trust and turn aspirations into action."'
+  },
+  'dk-instagram-carousel': {
+    title: 'DK Designs Studio — "Swipe Pannatha..." Meme Carousel',
+    category: 'Social Media Meme Carousel & Brand Services',
+    client: 'DK Designs Studio',
+    year: '2026',
+    deliverables: '6-Slide Instagram Carousel, Meme Marketing Strategy, Service Showcase, Photo Manipulation & Brand Footer',
+    img: './assets/images/dk-carousel-1.jpg',
+    carouselSlides: [
+      { img: './assets/images/dk-carousel-1.jpg', caption: 'Slide 01 — Hook Cover: "Swipe Pannatha... Swipe Pannatha..."' },
+      { img: './assets/images/dk-carousel-2.jpg', caption: 'Slide 02 — Digital Marketing (Meta Ads | SEO | Branding | Promotions)' },
+      { img: './assets/images/dk-carousel-3.jpg', caption: 'Slide 03 — Content Creation (Posts | Reels | Posters | Video Editing | Ad Creatives)' },
+      { img: './assets/images/dk-carousel-4.jpg', caption: 'Slide 04 — Graphic Design (Logo | Poster | Social Media | Business Card | Brochure)' },
+      { img: './assets/images/dk-carousel-5.jpg', caption: 'Slide 05 — Video Editing (Reels | YouTube | Promo Videos | Motion Graphics | Color Grading)' },
+      { img: './assets/images/dk-carousel-6.jpg', caption: 'Slide 06 — UI/UX Design (Mobile App | Website | Wireframing | Prototyping | Responsive)' }
+    ],
+    overview: 'A witty 6-slide Tamil pop-culture meme carousel created for DK Designs Studio to showcase all core creative and digital marketing services. Using iconic Vadivelu expressions paired with reverse-psychology "Swipe Pannatha..." cover bait, the carousel grabs immediate attention and walks viewers through every service offered.',
+    problem: 'Standard agency service carousels often look repetitive and corporate, causing users to scroll right past them without swiping through all slides.',
+    solution: 'Combined relatable Tamil comedy meme frames with clean studio purple branding, bold purple-and-white typography, a clear reverse-psychology arrow hook on Slide 1, and a consistent contact footer bar (+91 7708533260 | dkdesignsstudio.in@gmail.com | @dkdesigns.studio) across every slide.',
+    designElements: [
+      { icon: 'ri-emotion-laugh-line', title: 'Reverse-Psychology Meme Hook', desc: '"Swipe Pannatha..." paired with a bold arrow triggers instant curiosity and high slide-1-to-slide-2 swipe rate.' },
+      { icon: 'ri-service-line', title: '5 Core Service Pillars', desc: 'Dedicates individual slides to Digital Marketing, Content Creation, Graphic Design, Video Editing, and UI/UX.' },
+      { icon: 'ri-palette-fill', title: 'Consistent Purple Studio Branding', desc: 'Signature DK Designs Studio logo and purple contact bar anchor every meme frame into a cohesive brand asset.' },
+      { icon: 'ri-contacts-book-2-fill', title: 'Always-Visible Lead Footer', desc: 'Phone, email, and Instagram handle sit cleanly at the bottom of every slide for effortless inquiry conversion.' }
+    ],
+    metrics: [
+      '6-slide Tamil meme-marketing carousel covering all DK Designs Studio services',
+      'High curiosity hook designed to maximize Instagram carousel swipe completion',
+      'Consistent purple footer CTA with phone, email & Instagram across all 6 slides',
+      'Interactive slide-by-slide preview inside both Social Media card and Case Study modal'
+    ],
+    quote: '"Humor stops the scroll — clear service storytelling and consistent branding turn viewers into clients."'
+  },
+  'ssg-loans-affirmations-carousel': {
+    title: 'SSG Loans — Motivational & Loan Solutions Carousel',
+    category: 'Social Media Carousel & Brand Series',
+    client: 'SSG Loans (Sri Sai Groups)',
+    year: '2026',
+    deliverables: '4-Slide Social Media Carousel, Personal Branding Creatives, Loan Service Highlights, Typography & Lead Footer',
+    img: './assets/images/ssg-carousel-1.jpg',
+    carouselSlides: [
+      { img: './assets/images/ssg-carousel-1.jpg', caption: 'Slide 01 — "I can do Anythings" | Turn Your Dreams Into Reality!' },
+      { img: './assets/images/ssg-carousel-2.jpg', caption: 'Slide 02 — "I am the Best" | Achieve More With Our Loan Solutions!' },
+      { img: './assets/images/ssg-carousel-3.jpg', caption: 'Slide 03 — "I am the Winner" | Let\'s Win Your Financial Goals Together!' },
+      { img: './assets/images/ssg-carousel-4.jpg', caption: 'Slide 04 — "Today is My Day" | Home, Business, Car, Personal & Education Loans' }
+    ],
+    overview: 'A 4-part motivational and financial branding carousel designed for SSG Loans (Sri Sai Groups). Pairing confident leadership portraits with bold daily affirmation headlines ("Today is My Day", "I can do Anythings", "I am the Winner", "I am the Best"), the series builds personal trust while spotlighting complete loan offerings.',
+    problem: 'Financial consultancy feeds can feel repetitive if every post solely lists interest rates and paperwork; the client wanted an uplifting, human-centric series that strengthens brand recall while still driving loan inquiries.',
+    solution: 'Crafted a crisp sky-blue corporate canvas anchored by SSG\'s royal blue and orange palette. High-contrast orange banner callouts spotlight each affirmation, clean divider flourishes balance the copy, and the bottom blue contact strip keeps phone, email, and Trichy office details consistent across all 4 frames.',
+    designElements: [
+      { icon: 'ri-user-star-fill', title: 'Consistent Leadership Presence', desc: 'Crisp studio portraits establish approachable authority and personal trust across every slide.' },
+      { icon: 'ri-sparkling-2-fill', title: 'Bold Affirmation Callouts', desc: 'Royal blue and bright orange highlight blocks make each motivational hook stand out immediately in feeds.' },
+      { icon: 'ri-bank-card-line', title: 'Complete Loan Portfolio', desc: 'Highlights Home, Business, Car, Personal, Education, and Loan Against Property offerings seamlessly.' },
+      { icon: 'ri-contacts-book-2-fill', title: 'Unified Trichy Contact Bar', desc: 'Landline, mobile (+91 9894337117), email, and branch address anchor every slide for direct conversion.' }
+    ],
+    metrics: [
+      '4 cohesive social media carousel slides for SSG Loans (Sri Sai Groups)',
+      'Unified corporate sky-blue, royal-blue, and orange visual identity across all slides',
+      'Balanced motivational storytelling with clear multi-loan product positioning',
+      'Interactive carousel preview in both the Social Media grid and Case Study modal'
+    ],
+    quote: '"Dream Bigger — We\'ll Help You Loan It! Built to inspire confidence and connect clients with smart financial support."'
   },
   'orange-juice-shop-poster': {
     title: 'Fresh Orange Juice — Beverage Promotional Poster',
@@ -1023,38 +1098,6 @@ const caseStudyData = {
       'Created a promotional design that combines branding, emotion, and conversion-focused communication'
     ],
     quote: '"A bold and appetising campaign that brings the Biryani Express experience to life — designed to catch attention, create cravings, and drive customers to order."'
-  },
-  'mohan-gurumorthi-poster': {
-    title: 'SSG Loans — Special Days Social Media Posters',
-    category: 'Special Days Social Media Campaign',
-    client: 'SSG Loans (Sri Sai Groups)',
-    year: '2026',
-    deliverables: 'Social Media Creative Design, Festival & Special Day Creatives, Financial Branding, Typography, Visual Communication, Campaign Design',
-    img: './assets/images/mohan-gurumorthi-poster.jpg',
-    overview: 'This project involved creating a series of premium Special Days and Festival-themed social media creatives for Mohan Gurumorthi, Financial Consultants. The objective was to create visually engaging designs that could help the financial consultancy maintain an active and professional social media presence while connecting important special occasions with the brand\'s financial services. Each creative was designed to balance occasion-specific visual elements, meaningful messaging, brand identity, and financial service communication within a consistent visual style.',
-    problem: 'The main challenge was to create multiple creatives for different special occasions while ensuring that every design felt unique and relevant to the occasion. At the same time, the designs needed to maintain a consistent professional identity for the financial consultancy and avoid allowing decorative festival elements to overpower the brand message.',
-    solution: 'A flexible social media design system was developed to accommodate different festivals, national days, awareness days, and important occasions. Each creative uses occasion-specific imagery, typography, colours, and messaging while maintaining the client\'s financial brand presence through consistent branding and service communication. For occasions such as Milad-un-Nabi, the design incorporates culturally relevant Islamic visual elements, elegant typography, and a respectful message while connecting the communication with the client\'s loan services.',
-    designElements: [
-      { icon: 'ri-calendar-event-fill', title: 'Special Day Visual Identity', desc: 'Developed according to specific occasion themes, using relevant imagery, symbols, and colors for immediate contextual recognition.' },
-      { icon: 'ri-bank-card-fill', title: 'Financial Brand Integration', desc: 'Client\'s brand identity and financial services are integrated naturally without distracting from the occasion-based message.' },
-      { icon: 'ri-font-size-2', title: 'Occasion-Based Typography', desc: 'Carefully structured typography hierarchy highlights occasion name, supporting message, and brand communication clearly.' },
-      { icon: 'ri-sparkles-fill', title: 'Festival & Cultural Visuals', desc: 'Culturally relevant elements create emotionally engaging designs while maintaining a clean and professional presentation.' },
-      { icon: 'ri-money-dollar-circle-fill', title: 'Financial Service Communication', desc: 'Reinforces core services (Home Loan, Vehicle Loan, Education Loan, Business Loan, Personal Loan) for business visibility.' },
-      { icon: 'ri-slideshow-3-fill', title: 'Social Media Optimized Design', desc: 'Structured specifically for digital platforms, ensuring clear readability and strong visual impact in feeds.' }
-    ],
-    metrics: [
-      'Created a series of special-day social media creatives for a financial consultancy',
-      'Designed multiple occasion-based campaigns throughout the year',
-      'Maintained consistent financial brand visibility across different occasions',
-      'Combined festive and cultural visuals with professional financial communication',
-      'Integrated loan services naturally into occasion-based content',
-      'Created platform-friendly designs for social media marketing',
-      'Developed a flexible visual system adaptable to different special days',
-      'Strengthened digital presence through consistent creative communication',
-      'Balanced promotional messaging with meaningful occasion greetings',
-      'Presented creatives as a cohesive social media campaign'
-    ],
-    quote: '"Turning every special occasion into an opportunity to connect, communicate, and keep the brand closer to its audience."'
   },
   'riits-business-card': {
     title: 'RIITS Metal Craft — Business Card Design',
@@ -1515,29 +1558,6 @@ const caseStudyData = {
     ],
     quote: '"A clean and vibrant logo bringing smart mobility, real-time tracking, and campus transit together in one recognizable mark."'
   },
-  'dk-portfolio-booklet': {
-    title: 'DK Designs Studio — Master Agency Portfolio Booklet',
-    category: 'Brand Guidelines & Studio Portfolio Booklet',
-    client: 'DK Designs Studio',
-    year: '2026',
-    deliverables: 'Brand Guidelines, Multi-page Booklet, Editorial Typography, Print & Digital Layout',
-    img: './assets/images/branding.png',
-    pdfUrl: './Dinesh_Kumar_Resume.pdf',
-    overview: 'A master showcase booklet presenting DK Designs Studio\'s creative design capabilities, brand identity projects, 3D interactive visuals, UI/UX case studies, and editorial print mastery.',
-    problem: 'Presenting a multi-disciplinary design studio across branding, digital UI/UX, and print required a unified, cohesive portfolio presentation booklet.',
-    solution: 'Curated a comprehensive booklet layout with luxury dark aesthetics, typography, structured project case studies, and high-impact visual presentations.',
-    designElements: [
-      { icon: 'ri-book-open-line', title: 'Editorial Grid System', desc: 'Modern multi-column layout optimized for print and digital reading.' },
-      { icon: 'ri-palette-fill', title: 'Luxury Color Scheme', desc: 'Deep violet, neon magenta, and clean metallic highlights.' },
-      { icon: 'ri-file-pdf-2-line', title: 'Full PDF Integration', desc: 'Complete high-resolution document ready for instant client presentation.' }
-    ],
-    metrics: [
-      'Comprehensive multi-page agency presentation',
-      'Editorial typography & layout mastery',
-      'Unified brand guidelines & case studies'
-    ],
-    quote: '"Designing With Purpose. Creating With Impact. Turning ideas into award-winning visual experiences."'
-  },
   'aetheria': {
     title: 'Aetheria Luxury Perfume',
     category: 'Branding & Packaging',
@@ -1696,11 +1716,194 @@ const caseStudyData = {
   }
 };
 
+function initCardCarousels() {
+  const carousels = document.querySelectorAll('.card-carousel-wrapper');
+  if (!carousels.length) return;
+
+  carousels.forEach(wrapper => {
+    const track = wrapper.querySelector('.card-carousel-track');
+    const slides = wrapper.querySelectorAll('.card-carousel-track img');
+    const dots = wrapper.querySelectorAll('.card-dot');
+    const prevBtn = wrapper.querySelector('.card-carousel-btn.prev');
+    const nextBtn = wrapper.querySelector('.card-carousel-btn.next');
+    const countLabel = wrapper.querySelector('.carousel-card-count');
+
+    if (!track || !slides.length) return;
+
+    let currentSlide = 0;
+    const total = slides.length;
+    let timer = null;
+
+    function renderSlide() {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === currentSlide));
+      if (countLabel) countLabel.textContent = `${currentSlide + 1} / ${total}`;
+    }
+
+    function next() {
+      currentSlide = (currentSlide + 1) % total;
+      renderSlide();
+    }
+
+    function prev() {
+      currentSlide = (currentSlide - 1 + total) % total;
+      renderSlide();
+    }
+
+    function startTimer() {
+      stopTimer();
+      timer = setInterval(next, 2800);
+    }
+
+    function stopTimer() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        prev();
+        startTimer();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        next();
+        startTimer();
+      });
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        currentSlide = parseInt(dot.getAttribute('data-slide')) || 0;
+        renderSlide();
+        startTimer();
+      });
+    });
+
+    const card = wrapper.closest('.project-card');
+    if (card) {
+      card.addEventListener('mouseenter', stopTimer);
+      card.addEventListener('mouseleave', startTimer);
+    }
+
+    renderSlide();
+    startTimer();
+  });
+}
+
 function initCaseStudyModal() {
   const modalBackdrop = document.getElementById('modal-backdrop');
   const modalClose = document.getElementById('modal-close');
 
   if (!modalBackdrop || !modalClose) return;
+
+  const modalCarousel = document.getElementById('modal-carousel');
+  const modalCarouselTrack = document.getElementById('modal-carousel-track');
+  const modalCarouselPrev = document.getElementById('modal-carousel-prev');
+  const modalCarouselNext = document.getElementById('modal-carousel-next');
+  const modalCarouselDots = document.getElementById('modal-carousel-dots');
+  const modalCarouselCaption = document.getElementById('modal-carousel-caption');
+  const modalCarouselCounter = document.getElementById('modal-carousel-counter');
+  const modalImgBadge = document.getElementById('modal-img-badge');
+
+  let activeCarouselSlides = [];
+  let modalSlideIndex = 0;
+
+  function updateModalCarousel() {
+    if (!modalCarouselTrack || !activeCarouselSlides.length) return;
+    modalCarouselTrack.style.transform = `translateX(-${modalSlideIndex * 100}%)`;
+    if (modalCarouselCaption) {
+      modalCarouselCaption.textContent = activeCarouselSlides[modalSlideIndex].caption || '';
+    }
+    if (modalCarouselCounter) {
+      modalCarouselCounter.textContent = `${modalSlideIndex + 1} / ${activeCarouselSlides.length}`;
+    }
+    if (modalCarouselDots) {
+      modalCarouselDots.querySelectorAll('.modal-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === modalSlideIndex);
+      });
+    }
+  }
+
+  function setupModalCarousel(slides, modalImg) {
+    if (slides && slides.length && modalCarousel && modalCarouselTrack) {
+      activeCarouselSlides = slides;
+      modalSlideIndex = 0;
+
+      if (modalImg) modalImg.style.display = 'none';
+      if (modalImgBadge) modalImgBadge.style.display = 'none';
+      modalCarousel.style.display = 'flex';
+
+      modalCarouselTrack.innerHTML = slides.map((s, idx) => `
+        <div class="modal-carousel-slide">
+          <img src="${s.img}" alt="${s.caption || `Carousel Slide ${idx + 1}`}">
+        </div>
+      `).join('');
+
+      if (modalCarouselDots) {
+        modalCarouselDots.innerHTML = slides.map((_, idx) => `
+          <span class="modal-dot ${idx === 0 ? 'active' : ''}" data-slide="${idx}"></span>
+        `).join('');
+        modalCarouselDots.querySelectorAll('.modal-dot').forEach(dot => {
+          dot.addEventListener('click', () => {
+            modalSlideIndex = parseInt(dot.getAttribute('data-slide')) || 0;
+            updateModalCarousel();
+          });
+        });
+      }
+
+      updateModalCarousel();
+    } else {
+      activeCarouselSlides = [];
+      if (modalCarousel) modalCarousel.style.display = 'none';
+      if (modalCarouselTrack) modalCarouselTrack.innerHTML = '';
+      if (modalImg) modalImg.style.display = 'block';
+      if (modalImgBadge) modalImgBadge.style.display = '';
+    }
+  }
+
+  if (modalCarouselPrev) {
+    modalCarouselPrev.addEventListener('click', () => {
+      if (!activeCarouselSlides.length) return;
+      modalSlideIndex = (modalSlideIndex - 1 + activeCarouselSlides.length) % activeCarouselSlides.length;
+      updateModalCarousel();
+    });
+  }
+
+  if (modalCarouselNext) {
+    modalCarouselNext.addEventListener('click', () => {
+      if (!activeCarouselSlides.length) return;
+      modalSlideIndex = (modalSlideIndex + 1) % activeCarouselSlides.length;
+      updateModalCarousel();
+    });
+  }
+
+  if (modalCarousel) {
+    let touchStartX = 0;
+    modalCarousel.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    modalCarousel.addEventListener('touchend', (e) => {
+      if (!activeCarouselSlides.length) return;
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) {
+        modalSlideIndex = diff > 0
+          ? (modalSlideIndex + 1) % activeCarouselSlides.length
+          : (modalSlideIndex - 1 + activeCarouselSlides.length) % activeCarouselSlides.length;
+        updateModalCarousel();
+      }
+    }, { passive: true });
+  }
 
   function openModal(id) {
     const data = caseStudyData[id];
@@ -1724,6 +1927,7 @@ function initCaseStudyModal() {
     if (modalYear) modalYear.textContent = data.year;
     if (modalDeliverables) modalDeliverables.textContent = data.deliverables;
     if (modalImg) modalImg.src = data.img;
+    setupModalCarousel(data.carouselSlides, modalImg);
     if (modalOverview) modalOverview.textContent = data.overview;
     if (modalProblem) modalProblem.textContent = data.problem;
     if (modalSolution) modalSolution.textContent = data.solution;
@@ -1803,6 +2007,7 @@ function initCaseStudyModal() {
   const portfolioGrid = document.querySelector('.portfolio-grid');
   if (portfolioGrid) {
     portfolioGrid.addEventListener('click', (e) => {
+      if (e.target.closest('.card-carousel-btn, .card-dot')) return;
       const card = e.target.closest('.project-card');
       if (!card) return;
 
@@ -1853,7 +2058,71 @@ function initCaseStudyModal() {
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modalBackdrop.classList.contains('active')) closeModal();
+    if (!modalBackdrop.classList.contains('active')) return;
+    if (e.key === 'Escape') closeModal();
+    if (activeCarouselSlides.length && e.key === 'ArrowRight') {
+      modalSlideIndex = (modalSlideIndex + 1) % activeCarouselSlides.length;
+      updateModalCarousel();
+    }
+    if (activeCarouselSlides.length && e.key === 'ArrowLeft') {
+      modalSlideIndex = (modalSlideIndex - 1 + activeCarouselSlides.length) % activeCarouselSlides.length;
+      updateModalCarousel();
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   8.5. HIRE ME / CONTACT POPUP MODAL SYSTEM
+   -------------------------------------------------------------------------- */
+function initContactModal() {
+  const contactBackdrop = document.getElementById('contact-modal-backdrop');
+  const contactClose = document.getElementById('contact-modal-close');
+  if (!contactBackdrop || !contactClose) return;
+
+  function openContactModal() {
+    // Close any open case study modal or image lightbox before showing contact popup
+    const caseBackdrop = document.getElementById('modal-backdrop');
+    if (caseBackdrop) caseBackdrop.classList.remove('active');
+
+    const modalContent = contactBackdrop.querySelector('.contact-modal-content');
+    if (modalContent) modalContent.scrollTop = 0;
+
+    contactBackdrop.classList.add('active');
+    document.body.classList.add('modal-open');
+
+    if (window.innerWidth > 768) {
+      const nameInput = document.getElementById('modal-contact-name');
+      if (nameInput) {
+        setTimeout(() => nameInput.focus(), 180);
+      }
+    }
+  }
+
+  function closeContactModal() {
+    contactBackdrop.classList.remove('active');
+    document.body.classList.remove('modal-open');
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-contact-modal="true"], .nav-hire-btn, .drawer-hire-btn');
+    if (!trigger) return;
+    e.preventDefault();
+    openContactModal();
+  });
+
+  contactClose.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeContactModal();
+  });
+
+  contactBackdrop.addEventListener('click', (e) => {
+    if (e.target === contactBackdrop) closeContactModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && contactBackdrop.classList.contains('active')) {
+      closeContactModal();
+    }
   });
 }
 
@@ -1861,6 +2130,42 @@ function initCaseStudyModal() {
    9. SKILLS CIRCULAR SVG PROGRESS ANIMATION
    -------------------------------------------------------------------------- */
 function initSkills() {
+  const skillCards = Array.from(document.querySelectorAll('.skills-grid .skill-card'));
+  const skillsGrid = document.querySelector('.skills-grid');
+
+  if (skillsGrid && skillCards.length) {
+    skillCards.forEach(card => card.classList.add('toolkit-pop-ready'));
+
+    let hasAnimated = false;
+    const triggerSequentialPop = () => {
+      if (hasAnimated) return;
+      hasAnimated = true;
+      skillCards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.remove('toolkit-pop-ready');
+          card.classList.add('toolkit-pop-in');
+          setTimeout(() => {
+            card.classList.remove('toolkit-pop-in');
+          }, 700);
+        }, index * 130);
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const toolkitObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            triggerSequentialPop();
+            toolkitObserver.unobserve(skillsGrid);
+          }
+        });
+      }, { threshold: 0.12 });
+      toolkitObserver.observe(skillsGrid);
+    } else {
+      triggerSequentialPop();
+    }
+  }
+
   const skillRings = document.querySelectorAll('.skill-progress-ring');
   if (!skillRings.length) return;
 
@@ -1921,14 +2226,23 @@ function initCounters() {
 }
 
 /* --------------------------------------------------------------------------
-   11. CONTACT FORM INTERACTION & WHATSAPP
+   11. CONTACT FORM INTERACTION & WHATSAPP (INLINE & POPUP MODAL)
    -------------------------------------------------------------------------- */
-function initContactForm() {
-  const form = document.getElementById('contact-form');
-  const statusMsg = document.getElementById('form-status');
-  const serviceSelect = document.getElementById('service');
-  const otherServiceGroup = document.getElementById('other-service-group');
-  const otherServiceInput = document.getElementById('other-service');
+function bindContactForm({
+  formId,
+  statusId,
+  nameId,
+  emailId,
+  serviceId,
+  otherGroupId,
+  otherInputId,
+  messageId
+}) {
+  const form = document.getElementById(formId);
+  const statusMsg = document.getElementById(statusId);
+  const serviceSelect = document.getElementById(serviceId);
+  const otherServiceGroup = document.getElementById(otherGroupId);
+  const otherServiceInput = document.getElementById(otherInputId);
 
   if (!form) return;
 
@@ -1951,8 +2265,8 @@ function initContactForm() {
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
 
-    const nameVal = document.getElementById('name')?.value.trim() || '';
-    const emailVal = document.getElementById('email')?.value.trim() || '';
+    const nameVal = document.getElementById(nameId)?.value.trim() || '';
+    const emailVal = document.getElementById(emailId)?.value.trim() || '';
 
     let serviceVal = serviceSelect ? serviceSelect.options[serviceSelect.selectedIndex]?.text || serviceSelect.value : '';
     if (serviceSelect && serviceSelect.value === 'others') {
@@ -1960,7 +2274,7 @@ function initContactForm() {
       serviceVal = customVal ? `Others (${customVal})` : 'Custom Service';
     }
 
-    const messageVal = document.getElementById('message')?.value.trim() || '';
+    const messageVal = document.getElementById(messageId)?.value.trim() || '';
 
     submitBtn.disabled = true;
     submitBtn.innerHTML = `<i class="ri-loader-4-line ri-spin"></i> Preparing Message...`;
@@ -2021,6 +2335,30 @@ I would like to inquire about a project:
   });
 }
 
+function initContactForm() {
+  bindContactForm({
+    formId: 'contact-form',
+    statusId: 'form-status',
+    nameId: 'name',
+    emailId: 'email',
+    serviceId: 'service',
+    otherGroupId: 'other-service-group',
+    otherInputId: 'other-service',
+    messageId: 'message'
+  });
+
+  bindContactForm({
+    formId: 'modal-contact-form',
+    statusId: 'modal-form-status',
+    nameId: 'modal-contact-name',
+    emailId: 'modal-contact-email',
+    serviceId: 'modal-contact-service',
+    otherGroupId: 'modal-other-service-group',
+    otherInputId: 'modal-other-service',
+    messageId: 'modal-contact-message'
+  });
+}
+
 /* --------------------------------------------------------------------------
    12. BACK TO TOP BUTTON
    -------------------------------------------------------------------------- */
@@ -2053,7 +2391,9 @@ function initBackToTop() {
    13. 3D SCROLL PERSPECTIVE REVEAL ENGINE
    -------------------------------------------------------------------------- */
 function init3DScrollReveal() {
-  const revealElements = document.querySelectorAll('.glass-card, .service-card, .project-card, .timeline-item, .skill-card, .testimonial-card, .stat-card, .about-text, .section-tag');
+  const revealElements = Array.from(
+    document.querySelectorAll('.glass-card, .service-card, .timeline-item, .skill-card, .testimonial-card, .stat-card, .about-text, .section-tag')
+  ).filter(el => !el.classList.contains('endorsement-card') && !el.classList.contains('skill-card') && !el.classList.contains('project-card'));
 
   revealElements.forEach(el => {
     el.classList.add('reveal-3d');
@@ -2085,6 +2425,10 @@ function initTestimonials() {
 
   let currentIndex = 0;
   const totalCards = cards.length;
+  const AUTO_SCROLL_DELAY = 3500;
+  let autoPlayTimer = null;
+  let isPaused = false;
+  let isInView = true;
 
   function updateCarousel() {
     track.style.transform = `translateX(-${currentIndex * 100}%)`;
@@ -2108,26 +2452,70 @@ function initTestimonials() {
     updateCarousel();
   }
 
-  if (nextBtn) nextBtn.addEventListener('click', nextSlide);
-  if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+  function stopAutoPlay() {
+    if (autoPlayTimer) {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = null;
+    }
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    if (totalCards <= 1 || isPaused || !isInView || document.hidden) return;
+    autoPlayTimer = setInterval(nextSlide, AUTO_SCROLL_DELAY);
+  }
+
+  function resetAutoPlay() {
+    if (!isPaused && isInView && !document.hidden) {
+      startAutoPlay();
+    }
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      resetAutoPlay();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      resetAutoPlay();
+    });
+  }
 
   dots.forEach(dot => {
     dot.addEventListener('click', (e) => {
       currentIndex = parseInt(e.currentTarget.getAttribute('data-index')) || 0;
       updateCarousel();
+      resetAutoPlay();
     });
   });
 
-  // Touch and Mouse Drag Swipe Support
+  // Touch, Hover Pause & Mouse Drag Swipe Support
   const wrapper = document.getElementById('testimonials-wrapper');
   if (wrapper) {
     let startX = 0;
     let currentX = 0;
     let isDragging = false;
 
+    wrapper.addEventListener('mouseenter', () => {
+      isPaused = true;
+      stopAutoPlay();
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+      isDragging = false;
+      isPaused = false;
+      startAutoPlay();
+    });
+
     wrapper.addEventListener('touchstart', (e) => {
       startX = e.touches[0].clientX;
       isDragging = true;
+      isPaused = true;
+      stopAutoPlay();
     }, { passive: true });
 
     wrapper.addEventListener('touchmove', (e) => {
@@ -2148,11 +2536,15 @@ function initTestimonials() {
       isDragging = false;
       startX = 0;
       currentX = 0;
+      isPaused = false;
+      startAutoPlay();
     });
 
     wrapper.addEventListener('mousedown', (e) => {
       startX = e.clientX;
       isDragging = true;
+      isPaused = true;
+      stopAutoPlay();
     });
 
     wrapper.addEventListener('mousemove', (e) => {
@@ -2173,12 +2565,33 @@ function initTestimonials() {
       isDragging = false;
       startX = 0;
       currentX = 0;
+      isPaused = false;
+      startAutoPlay();
     });
 
-    wrapper.addEventListener('mouseleave', () => {
-      isDragging = false;
-    });
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isInView = entry.isIntersecting;
+          if (isInView) {
+            startAutoPlay();
+          } else {
+            stopAutoPlay();
+          }
+        });
+      }, { threshold: 0.15 });
+      sectionObserver.observe(wrapper);
+    }
   }
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAutoPlay();
+    } else {
+      startAutoPlay();
+    }
+  });
+
   updateCarousel();
+  startAutoPlay();
 }

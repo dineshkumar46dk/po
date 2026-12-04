@@ -70,7 +70,7 @@
           <li><a href="#testimonials" class="nav-link">Endorsements</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
           <li class="mobile-drawer-cta">
-            <a href="#contact" class="btn-primary drawer-hire-btn">
+            <a href="#contact" class="btn-primary drawer-hire-btn" data-contact-modal="true">
               <span>Hire Me</span>
               <i class="ri-arrow-right-line"></i>
             </a>
@@ -80,7 +80,7 @@
 
       <div class="nav-right-actions">
         <!-- Main Navbar Hire Me Button -->
-        <a href="#contact" class="btn-primary nav-hire-btn">
+        <a href="#contact" class="btn-primary nav-hire-btn" data-contact-modal="true">
           <span>Hire Me</span>
           <i class="ri-arrow-right-line"></i>
         </a>
@@ -356,42 +356,42 @@
         <button class="filter-btn" data-filter="logos">Logos</button>
         <button class="filter-btn" data-filter="posters">Posters</button>
         <button class="filter-btn" data-filter="social">Social Media</button>
-        <button class="filter-btn" data-filter="booklet">Booklet</button>
+        <button class="filter-btn" data-filter="printing">Printing</button>
         <button class="filter-btn" data-filter="packaging">Packaging</button>
         <button class="filter-btn" data-filter="uiux">UI/UX</button>
       </div>
 
       <!-- Masonry Grid with 3D Tilt Cards -->
       <div class="portfolio-grid">
-        <!-- Project: RIITS Metal Craft — Brand Guidelines Booklet (Featured) -->
-        <div class="glass-card project-card active" data-category="branding booklet" data-id="riits-office-branding"
+        <!-- Project: RIITS Metal Craft — 3D Office Reception Branding -->
+        <div class="glass-card project-card active" data-category="branding" data-id="riits-office-branding"
           data-pdf="./assets/RIITS_Metal_Craft_Brand_Guidelines.pdf">
           <div class="project-img-wrapper">
             <img src="./assets/images/riits-metal-craft-branding.jpg"
-              alt="RIITS Metal Craft — Brand Guidelines Booklet" loading="lazy" decoding="async">
+              alt="RIITS Metal Craft — The Art of Metal Brand Identity & Guidelines" loading="lazy" decoding="async">
           </div>
           <div class="project-overlay">
-            <span class="project-category"><i class="ri-book-open-line"></i> Brand Guidelines Booklet</span>
-            <h3 class="project-title">RIITS Metal Craft Guidelines</h3>
+            <span class="project-category">The Art of Metal</span>
+            <h3 class="project-title">RIITS Metal Craft</h3>
             <div class="project-link-btn">
-              <span>View Booklet PDF</span>
+              <span>View Brand Guidelines PDF</span>
               <i class="ri-file-pdf-2-line"></i>
             </div>
           </div>
         </div>
 
-        <!-- Project: Brew Hive — Brand Identity & Guidelines Booklet (Featured) -->
-        <div class="glass-card project-card active" data-category="branding booklet" data-id="brew-hive-branding"
+        <!-- Project: Brew Hive — Brand Identity & Guidelines Presentation -->
+        <div class="glass-card project-card active" data-category="branding" data-id="brew-hive-branding"
           data-pdf="./assets/Brew_Hive_Brand_Identity.pdf">
           <div class="project-img-wrapper">
-            <img src="./assets/images/brew-hive.jpg" alt="Brew Hive — Brand Identity Presentation & Booklet"
+            <img src="./assets/images/brew-hive.jpg" alt="Brew Hive — Brand Identity Presentation & Guidelines"
               loading="lazy" decoding="async">
           </div>
           <div class="project-overlay">
-            <span class="project-category"><i class="ri-book-open-line"></i> Brand Identity Booklet</span>
-            <h3 class="project-title">Brew Hive Brand Booklet</h3>
+            <span class="project-category">From Perambalur, With a Love for Coffee</span>
+            <h3 class="project-title">Brew Hive Brand Identity</h3>
             <div class="project-link-btn">
-              <span>View Booklet PDF</span>
+              <span>View Brand Guidelines PDF</span>
               <i class="ri-file-pdf-2-line"></i>
             </div>
           </div>
@@ -414,7 +414,7 @@
         </div>
 
         <!-- Project: iZone Technologies — 24/7 E-Commerce Social Media Poster Design -->
-        <div class="glass-card project-card active" data-category="social" data-id="izone-technologies">
+        <div class="glass-card project-card" data-category="social" data-id="izone-technologies">
           <div class="project-img-wrapper">
             <img src="./assets/images/izone-technologies.jpg"
               alt="iZone Technologies — 24/7 E-Commerce & Website Development Social Media Poster" loading="lazy"
@@ -431,7 +431,7 @@
         </div>
 
         <!-- Project: Biryani Express — Social Media Poster Design & Food Advertising -->
-        <div class="glass-card project-card active" data-category="social" data-id="biryani-express">
+        <div class="glass-card project-card" data-category="social" data-id="biryani-express">
           <div class="project-img-wrapper">
             <img src="./assets/images/biryani-express-poster.jpg"
               alt="Biryani Express — Social Media Poster Design & Food Advertising" loading="lazy" decoding="async">
@@ -447,7 +447,7 @@
         </div>
 
         <!-- Project: Sri Vannamayil Chits — We're Hiring! Social Media Recruitment Poster -->
-        <div class="glass-card project-card active" data-category="social" data-id="sri-vannamayil-chits">
+        <div class="glass-card project-card" data-category="social" data-id="sri-vannamayil-chits">
           <div class="project-img-wrapper">
             <img src="./assets/images/sri-vannamayil-chits.jpg"
               alt="Sri Vannamayil Chits — We're Hiring! Social Media Recruitment Poster" loading="lazy"
@@ -463,15 +463,60 @@
           </div>
         </div>
 
-        <!-- Project: SSG Loans — Founder Story Campaign -->
-        <div class="glass-card project-card active" data-category="social" data-id="ssg-loans-founder-story">
-          <div class="project-img-wrapper">
-            <img src="./assets/images/ssg-loans-founder-story.jpg" alt="SSG Loans — Founder Story Campaign"
-              loading="lazy" decoding="async">
+        <!-- Project: SSG Loans (Sri Sai Groups) — 4-Slide Motivational & Loan Series Carousel -->
+        <div class="glass-card project-card" data-category="social" data-id="ssg-loans-affirmations-carousel">
+          <div class="project-img-wrapper card-carousel-wrapper" id="ssg-card-carousel">
+            <div class="card-carousel-track">
+              <img src="./assets/images/ssg-carousel-1.jpg"
+                alt="SSG Loans — I can do Anythings | Turn Your Dreams Into Reality" loading="lazy" decoding="async">
+              <img src="./assets/images/ssg-carousel-2.jpg"
+                alt="SSG Loans — I am the Best | Achieve More With Our Loan Solutions" loading="lazy" decoding="async">
+              <img src="./assets/images/ssg-carousel-3.jpg"
+                alt="SSG Loans — I am the Winner | Financial Goals Together" loading="lazy" decoding="async">
+              <img src="./assets/images/ssg-carousel-4.jpg"
+                alt="SSG Loans — Today is My Day | Home, Business, Car, Personal & Education Loan" loading="lazy"
+                decoding="async">
+            </div>
+
+            <div class="carousel-card-badge" aria-hidden="true">
+              <i class="ri-gallery-view-2"></i>
+              <span class="carousel-card-count">1 / 4</span>
+            </div>
+
+            <button type="button" class="card-carousel-btn prev" aria-label="Previous Slide" title="Previous Slide">
+              <i class="ri-arrow-left-s-line"></i>
+            </button>
+            <button type="button" class="card-carousel-btn next" aria-label="Next Slide" title="Next Slide">
+              <i class="ri-arrow-right-s-line"></i>
+            </button>
+
+            <div class="card-carousel-dots" aria-label="Carousel Slide Indicators">
+              <span class="card-dot active" data-slide="0"></span>
+              <span class="card-dot" data-slide="1"></span>
+              <span class="card-dot" data-slide="2"></span>
+              <span class="card-dot" data-slide="3"></span>
+            </div>
           </div>
           <div class="project-overlay">
-            <span class="project-category">Social Media Story & Founder Campaign</span>
-            <h3 class="project-title">SSG Loans Founder Story</h3>
+            <span class="project-category">Social Media Carousel Series</span>
+            <h3 class="project-title">SSG Loans — Growth Carousel</h3>
+            <div class="project-link-btn">
+              <span>View Carousel Case Study</span>
+              <i class="ri-arrow-right-up-line"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project: SSG Loans — Home Renovation Loan Social Media Campaign -->
+        <div class="glass-card project-card" data-category="social" data-id="ssg-loans-home-renovation">
+          <div class="project-img-wrapper">
+            <img src="./assets/images/ssg-loans-home-renovation.jpg"
+              alt="SSG Loans (Sri Sai Groups) — Home Renovation Loan Social Media Campaign" loading="lazy"
+              decoding="async">
+          </div>
+          <div class="project-overlay">
+            <span class="project-category">Social Media Ad &amp; Financial Campaign</span>
+            <h3 class="project-title">SSG Loans — Home Renovation</h3>
             <div class="project-link-btn">
               <span>View Case Study</span>
               <i class="ri-arrow-right-up-line"></i>
@@ -479,8 +524,57 @@
           </div>
         </div>
 
+        <!-- Project: DK Designs Studio — 6-Slide Instagram Meme Carousel Campaign -->
+        <div class="glass-card project-card" data-category="social" data-id="dk-instagram-carousel">
+          <div class="project-img-wrapper card-carousel-wrapper" id="social-card-carousel">
+            <div class="card-carousel-track">
+              <img src="./assets/images/dk-carousel-1.jpg"
+                alt="DK Designs Studio Carousel Slide 1 — Swipe Pannatha..." loading="lazy" decoding="async">
+              <img src="./assets/images/dk-carousel-2.jpg"
+                alt="DK Designs Studio Carousel Slide 2 — Digital Marketing" loading="lazy" decoding="async">
+              <img src="./assets/images/dk-carousel-3.jpg"
+                alt="DK Designs Studio Carousel Slide 3 — Content Creation" loading="lazy" decoding="async">
+              <img src="./assets/images/dk-carousel-4.jpg"
+                alt="DK Designs Studio Carousel Slide 4 — Graphic Design" loading="lazy" decoding="async">
+              <img src="./assets/images/dk-carousel-5.jpg"
+                alt="DK Designs Studio Carousel Slide 5 — Video Editing" loading="lazy" decoding="async">
+              <img src="./assets/images/dk-carousel-6.jpg"
+                alt="DK Designs Studio Carousel Slide 6 — UI/UX" loading="lazy" decoding="async">
+            </div>
+
+            <div class="carousel-card-badge" aria-hidden="true">
+              <i class="ri-gallery-view-2"></i>
+              <span class="carousel-card-count">1 / 6</span>
+            </div>
+
+            <button type="button" class="card-carousel-btn prev" aria-label="Previous Slide" title="Previous Slide">
+              <i class="ri-arrow-left-s-line"></i>
+            </button>
+            <button type="button" class="card-carousel-btn next" aria-label="Next Slide" title="Next Slide">
+              <i class="ri-arrow-right-s-line"></i>
+            </button>
+
+            <div class="card-carousel-dots" aria-label="Carousel Slide Indicators">
+              <span class="card-dot active" data-slide="0"></span>
+              <span class="card-dot" data-slide="1"></span>
+              <span class="card-dot" data-slide="2"></span>
+              <span class="card-dot" data-slide="3"></span>
+              <span class="card-dot" data-slide="4"></span>
+              <span class="card-dot" data-slide="5"></span>
+            </div>
+          </div>
+          <div class="project-overlay">
+            <span class="project-category">Instagram Meme Carousel</span>
+            <h3 class="project-title">DK Services — Swipe Carousel</h3>
+            <div class="project-link-btn">
+              <span>View Carousel Case Study</span>
+              <i class="ri-arrow-right-up-line"></i>
+            </div>
+          </div>
+        </div>
+
         <!-- Project: Drive Luxury Car — Automotive Promotional Poster (Dheena) -->
-        <div class="glass-card project-card active" data-category="posters" data-id="dheena-car-lover-poster">
+        <div class="glass-card project-card" data-category="posters" data-id="dheena-car-lover-poster">
           <div class="project-img-wrapper">
             <img src="./assets/images/dheena-car-lover-poster.jpg"
               alt="Drive Luxury Car — Automotive Promotional Poster Design" loading="lazy" decoding="async">
@@ -496,7 +590,7 @@
         </div>
 
         <!-- Project: RS Shoes Perambalur — Nike Airforce Limited Edition Poster (Dheena) -->
-        <div class="glass-card project-card active" data-category="posters" data-id="rs-shoes-nike-airforce-poster">
+        <div class="glass-card project-card" data-category="posters" data-id="rs-shoes-nike-airforce-poster">
           <div class="project-img-wrapper">
             <img src="./assets/images/rs-shoes-nike-airforce-poster.jpg"
               alt="RS Shoes Perambalur — Nike Airforce Limited Edition Poster" loading="lazy" decoding="async">
@@ -512,7 +606,7 @@
         </div>
 
         <!-- Project: Fresh Orange Juice — Beverage Promotional Poster (Dheena) -->
-        <div class="glass-card project-card active" data-category="posters" data-id="orange-juice-shop-poster">
+        <div class="glass-card project-card" data-category="posters" data-id="orange-juice-shop-poster">
           <div class="project-img-wrapper">
             <img src="./assets/images/orange-juice-shop-poster.jpg"
               alt="Fresh Orange Juice — Beverage Promotional Poster Design" loading="lazy" decoding="async">
@@ -528,7 +622,7 @@
         </div>
 
         <!-- Project: English Partner — Educational Social Media Creative (Featured Posters) -->
-        <div class="glass-card project-card active" data-category="posters" data-id="english-partner-poster">
+        <div class="glass-card project-card" data-category="posters" data-id="english-partner-poster">
           <div class="project-img-wrapper">
             <img src="./assets/images/english-partner-poster.jpg"
               alt="English Partner — Educational Social Media Creative">
@@ -543,23 +637,8 @@
           </div>
         </div>
 
-        <!-- Project: SSG Loans — Special Days Social Media Posters -->
-        <div class="glass-card project-card active" data-category="social" data-id="mohan-gurumorthi-poster">
-          <div class="project-img-wrapper">
-            <img src="./assets/images/mohan-gurumorthi-poster.jpg" alt="SSG Loans — Special Days Social Media Posters">
-          </div>
-          <div class="project-overlay">
-            <span class="project-category">Poster & Festival Campaign</span>
-            <h3 class="project-title">SSG Loans Posters</h3>
-            <div class="project-link-btn">
-              <span>View Case Study</span>
-              <i class="ri-arrow-right-up-line"></i>
-            </div>
-          </div>
-        </div>
-
         <!-- Project: Biryani Express — Promotional Billboard Design (3rd Poster) -->
-        <div class="glass-card project-card active" data-category="posters" data-id="biryani-express-billboard">
+        <div class="glass-card project-card" data-category="posters" data-id="biryani-express-billboard">
           <div class="project-img-wrapper">
             <img src="./assets/images/biryani-express-billboard.jpg"
               alt="Biryani Express — Promotional Billboard Design">
@@ -574,14 +653,14 @@
           </div>
         </div>
 
-        <!-- Project: RIITS Metal Craft — Business Card & Corporate Stationery Booklet -->
-        <div class="glass-card project-card active" data-category="booklet branding" data-id="riits-business-card">
+        <!-- Project: RIITS Metal Craft — Business Card Design (Featured Printing) -->
+        <div class="glass-card project-card" data-category="printing" data-id="riits-business-card">
           <div class="project-img-wrapper">
-            <img src="./assets/images/riits-business-card.jpg" alt="RIITS Metal Craft — Business Card & Corporate Stationery Booklet">
+            <img src="./assets/images/riits-business-card.jpg" alt="RIITS Metal Craft — Business Card Design">
           </div>
           <div class="project-overlay">
-            <span class="project-category"><i class="ri-booklet-line"></i> Corporate Stationery & Booklet</span>
-            <h3 class="project-title">RIITS Stationery Booklet</h3>
+            <span class="project-category">Business Card & Corporate Print</span>
+            <h3 class="project-title">RIITS Business Card</h3>
             <div class="project-link-btn">
               <span>View Case Study</span>
               <i class="ri-arrow-right-up-line"></i>
@@ -589,24 +668,8 @@
           </div>
         </div>
 
-        <!-- Project: DK Designs Studio — Master Agency Portfolio Booklet -->
-        <div class="glass-card project-card active" data-category="booklet branding" data-id="dk-portfolio-booklet"
-          data-pdf="./Dinesh_Kumar_Resume.pdf">
-          <div class="project-img-wrapper">
-            <img src="./assets/images/branding.png" alt="DK Designs Studio — Master Agency Portfolio Booklet" loading="lazy" decoding="async">
-          </div>
-          <div class="project-overlay">
-            <span class="project-category"><i class="ri-book-open-line"></i> Agency Portfolio Booklet</span>
-            <h3 class="project-title">DK Studio Portfolio Booklet</h3>
-            <div class="project-link-btn">
-              <span>View Booklet PDF</span>
-              <i class="ri-file-pdf-2-line"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project: BNI TPL 2026 — Man of the Series Trophy Sticker (Featured Branding) -->
-        <div class="glass-card project-card active" data-category="branding" data-id="bni-trophy-sticker">
+        <!-- Project: BNI TPL 2026 — Man of the Series Trophy Sticker (Featured Printing) -->
+        <div class="glass-card project-card" data-category="printing" data-id="bni-trophy-sticker">
           <div class="project-img-wrapper">
             <img src="./assets/images/bni-trophy-sticker.jpg" alt="BNI TPL 2026 — Man of the Series Trophy Sticker">
           </div>
@@ -620,8 +683,8 @@
           </div>
         </div>
 
-        <!-- Project: BNI TPL — Grand Event Entrance Arch (Featured Branding & Posters) -->
-        <div class="glass-card project-card active" data-category="branding posters" data-id="bni-entrance-arch">
+        <!-- Project: BNI TPL — Grand Event Entrance Arch (Featured Printing) -->
+        <div class="glass-card project-card" data-category="printing" data-id="bni-entrance-arch">
           <div class="project-img-wrapper">
             <img src="./assets/images/bni-entrance-arch.jpg" alt="BNI TPL — Grand Event Entrance Arch">
           </div>
@@ -635,8 +698,8 @@
           </div>
         </div>
 
-        <!-- Project: BNI TPL — One-to-One Conclave 2026 Stage Flex (Featured Branding & Posters) -->
-        <div class="glass-card project-card active" data-category="branding posters" data-id="bni-tpl">
+        <!-- Project: BNI TPL — One-to-One Conclave 2026 Stage Flex (Featured Printing) -->
+        <div class="glass-card project-card" data-category="printing" data-id="bni-tpl">
           <div class="project-img-wrapper">
             <img src="./assets/images/bni-tpl.jpg" alt="BNI TPL — One-to-One Conclave 2026 Stage Flex">
           </div>
@@ -650,8 +713,8 @@
           </div>
         </div>
 
-        <!-- Project: Evening Spot — Promotional Standee (Featured Posters & Food Advertising) -->
-        <div class="glass-card project-card active" data-category="posters social" data-id="evening-spot">
+        <!-- Project: Evening Spot — Promotional Standee (Featured Printing & Food Advertising) -->
+        <div class="glass-card project-card" data-category="printing" data-id="evening-spot">
           <div class="project-img-wrapper">
             <img src="./assets/images/evening-spot.jpg" alt="Evening Spot — Promotional Standee">
           </div>
@@ -665,8 +728,8 @@
           </div>
         </div>
 
-        <!-- Project: Anusiya — Queen of Beauty Personalized Photo Frame (Featured Posters) -->
-        <div class="glass-card project-card active" data-category="posters" data-id="anusiya">
+        <!-- Project: Anusiya — Queen of Beauty Personalized Photo Frame (Featured Printing) -->
+        <div class="glass-card project-card" data-category="printing" data-id="anusiya">
           <div class="project-img-wrapper">
             <img src="./assets/images/anusiya.jpg" alt="Anusiya — Queen of Beauty Personalized Photo Frame">
           </div>
@@ -681,7 +744,7 @@
         </div>
 
         <!-- Project 0.1: RIITS Metal Craft Logo & Brand Identity (Featured) -->
-        <div class="glass-card project-card active" data-category="logos" data-id="riits-metal-craft">
+        <div class="glass-card project-card" data-category="logos" data-id="riits-metal-craft">
           <div class="project-img-wrapper">
             <img src="./assets/images/riits-metal-craft.jpg" alt="RIITS Metal Craft — Logo & Brand Identity">
           </div>
@@ -696,7 +759,7 @@
         </div>
 
         <!-- Project 0.2: Brew Hive Logo & Brand Identity (Featured) -->
-        <div class="glass-card project-card active" data-category="logos" data-id="brew-hive">
+        <div class="glass-card project-card" data-category="logos" data-id="brew-hive">
           <div class="project-img-wrapper">
             <img src="./assets/images/brew-hive.jpg" alt="Brew Hive — Logo & Brand Identity">
           </div>
@@ -711,7 +774,7 @@
         </div>
 
         <!-- Project 0.3: Yazra Styles Logo & Brand Identity (Featured) -->
-        <div class="glass-card project-card active" data-category="logos" data-id="yazra-styles">
+        <div class="glass-card project-card" data-category="logos" data-id="yazra-styles">
           <div class="project-img-wrapper">
             <img src="./assets/images/yazra-styles.jpg" alt="Yazra Styles — Clothing Brand Logo & Identity"
               loading="lazy" decoding="async">
@@ -727,7 +790,7 @@
         </div>
 
         <!-- Project 0.4: Zaafraan Biryani Logo & Brand Identity (Featured) -->
-        <div class="glass-card project-card active" data-category="logos" data-id="zaafraan-biryani">
+        <div class="glass-card project-card" data-category="logos" data-id="zaafraan-biryani">
           <div class="project-img-wrapper">
             <img src="./assets/images/zaafraan-biryani.jpg" alt="Zaafraan Biryani — Logo & Brand Identity"
               loading="lazy" decoding="async">
@@ -743,7 +806,7 @@
         </div>
 
         <!-- Project 0.5: Ramya Audios Logo & Brand Identity (Featured) -->
-        <div class="glass-card project-card active" data-category="logos" data-id="ramya-audios">
+        <div class="glass-card project-card" data-category="logos" data-id="ramya-audios">
           <div class="project-img-wrapper">
             <img src="./assets/images/ramya-audios.jpg" alt="Ramya Audios — Logo & Brand Identity">
           </div>
@@ -758,7 +821,7 @@
         </div>
 
         <!-- Project 0.6: Unnarvu Logo & Brand Identity (Featured) -->
-        <div class="glass-card project-card active" data-category="logos" data-id="unnarvu">
+        <div class="glass-card project-card" data-category="logos" data-id="unnarvu">
           <div class="project-img-wrapper">
             <img src="./assets/images/unnarvu.jpg" alt="Unnarvu — Logo & Brand Identity">
           </div>
@@ -773,7 +836,7 @@
         </div>
 
         <!-- Project: RIITS Metal Craft — Luxury Packaging Design -->
-        <div class="glass-card project-card active" data-category="packaging" data-id="riits-metal-craft-packaging">
+        <div class="glass-card project-card" data-category="packaging" data-id="riits-metal-craft-packaging">
           <div class="project-img-wrapper">
             <img src="./assets/images/riits-metal-craft-packaging.jpg" alt="RIITS Metal Craft — Luxury Packaging Design"
               loading="lazy" decoding="async">
@@ -789,7 +852,7 @@
         </div>
 
         <!-- Project 1: Brew Hive — Coffee Powder Packaging (Featured 1st Packaging) -->
-        <div class="glass-card project-card active" data-category="packaging" data-id="brew-hive-packaging">
+        <div class="glass-card project-card" data-category="packaging" data-id="brew-hive-packaging">
           <div class="project-img-wrapper">
             <img src="./assets/images/brew-hive-packaging.jpg" alt="Brew Hive — Coffee Powder Packaging">
           </div>
@@ -804,7 +867,7 @@
         </div>
 
         <!-- Project 2: Brew Hive — Coffee Cup Packaging (Featured 2nd Packaging) -->
-        <div class="glass-card project-card active" data-category="packaging" data-id="brew-hive-cup">
+        <div class="glass-card project-card" data-category="packaging" data-id="brew-hive-cup">
           <div class="project-img-wrapper">
             <img src="./assets/images/brew-hive-cup.jpg" alt="Brew Hive — Coffee Cup Packaging">
           </div>
@@ -825,7 +888,7 @@
 
 
         <!-- Project: CampusBus UX/UI Case Study & Mobile App -->
-        <div class="glass-card project-card active" data-category="uiux" data-id="campus-bus"
+        <div class="glass-card project-card" data-category="uiux" data-id="campus-bus"
           data-url="https://www.behance.net/gallery/252197485/Campus-Bus-college-Bus-tracking-app-UXUI-Case-Study">
           <div class="project-img-wrapper">
             <img src="./assets/images/campus-bus.jpg" alt="CampusBus — UX/UI Case Study & Mobile App Design">
@@ -1519,7 +1582,23 @@
       <!-- Hero Feature Image Preview -->
       <div class="modal-img-container">
         <img id="modal-img" src="" alt="Case Study Showcase Image">
-        <div class="modal-img-overlay-badge">
+        <div class="modal-carousel-wrapper" id="modal-carousel" style="display: none;">
+          <div class="modal-carousel-viewport">
+            <div class="modal-carousel-track" id="modal-carousel-track"></div>
+          </div>
+          <button type="button" class="modal-carousel-btn prev" id="modal-carousel-prev" aria-label="Previous Slide">
+            <i class="ri-arrow-left-s-line"></i>
+          </button>
+          <button type="button" class="modal-carousel-btn next" id="modal-carousel-next" aria-label="Next Slide">
+            <i class="ri-arrow-right-s-line"></i>
+          </button>
+          <div class="modal-carousel-footer">
+            <span class="modal-carousel-caption" id="modal-carousel-caption"></span>
+            <div class="modal-carousel-dots" id="modal-carousel-dots"></div>
+            <span class="modal-carousel-counter" id="modal-carousel-counter">1 / 4</span>
+          </div>
+        </div>
+        <div class="modal-img-overlay-badge" id="modal-img-badge">
           <i class="ri-sparkles-fill"></i> Showcase Preview
         </div>
       </div>
@@ -1570,6 +1649,133 @@
             <span>Start a Similar Project</span>
             <i class="ri-arrow-right-line"></i>
           </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIRE ME / CONTACT MODAL OVERLAY (POPUP ON CLICKING HIRE ME) -->
+  <div class="modal-backdrop" id="contact-modal-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="contact-modal-title">
+    <div class="modal-content contact-modal-content">
+      <button class="modal-close" id="contact-modal-close" title="Close Contact Popup"
+        aria-label="Close Contact Popup">
+        <i class="ri-close-line"></i>
+      </button>
+
+      <div class="contact-modal-header">
+        <span class="section-tag"><i class="ri-send-plane-fill"></i> Hire Me</span>
+        <h2 id="contact-modal-title" class="modal-project-title contact-modal-title">Let's Build Something Legendary</h2>
+        <p class="contact-modal-subtitle">Ready to elevate your brand presence? Send a quick project brief or connect
+          directly.</p>
+      </div>
+
+      <div class="contact-modal-grid">
+        <!-- Quick Direct Touchpoints -->
+        <div class="contact-modal-info">
+          <h3>Get In Touch</h3>
+          <p>Reach out directly on WhatsApp, call, or email for fast project discussions.</p>
+
+          <div class="quick-actions contact-modal-quick-actions">
+            <a href="https://api.whatsapp.com/send?phone=917708533260&text=Hello%20Dinesh,%20I'd%20like%20to%20discuss%20a%20new%20design%20project!"
+              target="_blank" rel="noopener noreferrer" class="action-btn contact-modal-action-btn">
+              <i class="ri-whatsapp-line action-icon" style="color: #25D366;"></i>
+              <div>
+                <div class="action-sub">Instant Chat</div>
+                <div>WhatsApp Direct</div>
+              </div>
+            </a>
+
+            <a href="tel:+917708533260" class="action-btn contact-modal-action-btn">
+              <i class="ri-phone-line action-icon" style="color: #38BDF8;"></i>
+              <div>
+                <div class="action-sub">Call Directly</div>
+                <div>+91 77085 33260</div>
+              </div>
+            </a>
+
+            <a href="mailto:dd556617@gmail.com" class="action-btn contact-modal-action-btn">
+              <i class="ri-mail-line action-icon" style="color: #D946EF;"></i>
+              <div>
+                <div class="action-sub">Direct Inquiry</div>
+                <div>dd556617@gmail.com</div>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/dineshkumarlogo2005/" target="_blank" rel="noopener noreferrer"
+              class="action-btn contact-modal-action-btn">
+              <i class="ri-linkedin-fill action-icon" style="color: #0A66C2;"></i>
+              <div>
+                <div class="action-sub">Professional Network</div>
+                <div>LinkedIn Profile</div>
+              </div>
+            </a>
+
+            <a href="https://instagram.com/blacky__dinesh" target="_blank" rel="noopener noreferrer"
+              class="action-btn contact-modal-action-btn">
+              <i class="ri-instagram-line action-icon" style="color: #E1306C;"></i>
+              <div>
+                <div class="action-sub">Follow Our Portfolio</div>
+                <div>Instagram Studio</div>
+              </div>
+            </a>
+
+            <a href="./assets/Dinesh_Kumar_Resume.pdf" download="Dinesh_Kumar_Resume.pdf"
+              class="action-btn contact-modal-action-btn">
+              <i class="ri-file-download-line action-icon" style="color: #F59E0B;"></i>
+              <div>
+                <div class="action-sub">Curriculum Vitae</div>
+                <div>Download Resume</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Popup Contact Form -->
+        <div class="contact-modal-form-wrap">
+          <form id="modal-contact-form">
+            <div class="form-group">
+              <label for="modal-contact-name">Your Name</label>
+              <input type="text" id="modal-contact-name" class="form-control" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+              <label for="modal-contact-email">Email Address</label>
+              <input type="email" id="modal-contact-email" class="form-control" placeholder="john@company.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="modal-contact-service">Service Required</label>
+              <select id="modal-contact-service" class="form-control" required>
+                <option value="" disabled selected hidden>Select Service Required...</option>
+                <option value="branding">Brand Identity & Logo</option>
+                <option value="uiux">UI/UX & Mobile App Design</option>
+                <option value="graphic">Graphic & Social Media Design</option>
+                <option value="packaging">Packaging Design</option>
+                <option value="motion">Motion Graphics</option>
+                <option value="others">Others (Specify below)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="modal-other-service-group" style="display: none;">
+              <label for="modal-other-service">Specify Other Service</label>
+              <input type="text" id="modal-other-service" class="form-control"
+                placeholder="e.g., 3D Animation, Web Development, Copywriting...">
+            </div>
+
+            <div class="form-group">
+              <label for="modal-contact-message">Project Brief / Message</label>
+              <textarea id="modal-contact-message" class="form-control"
+                placeholder="Tell us about your project goals, timeline, and vision..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary form-submit-btn">
+              <span>Send Message</span>
+              <i class="ri-send-plane-2-line"></i>
+            </button>
+          </form>
+
+          <div id="modal-form-status" style="display:none;"></div>
         </div>
       </div>
     </div>
