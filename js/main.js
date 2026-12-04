@@ -1716,6 +1716,39 @@ const caseStudyData = {
   }
 };
 
+function attachHorizontalSwipe(el, { onNext, onPrev, onStart, onEnd, threshold = 35 }) {
+  if (!el) return;
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+
+  el.addEventListener('touchstart', (e) => {
+    if (!e.touches || !e.touches.length) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+    if (onStart) onStart();
+  }, { passive: true });
+
+  el.addEventListener('touchend', (e) => {
+    if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+    tracking = false;
+    const dx = startX - e.changedTouches[0].clientX;
+    const dy = startY - e.changedTouches[0].clientY;
+    const didSwipe = Math.abs(dx) > threshold && Math.abs(dx) > Math.abs(dy);
+    if (didSwipe) {
+      if (dx > 0 && onNext) onNext();
+      else if (dx < 0 && onPrev) onPrev();
+    }
+    if (onEnd) onEnd(didSwipe);
+  }, { passive: true });
+
+  el.addEventListener('touchcancel', () => {
+    tracking = false;
+    if (onEnd) onEnd(false);
+  }, { passive: true });
+}
+
 function initCardCarousels() {
   const carousels = document.querySelectorAll('.card-carousel-wrapper');
   if (!carousels.length) return;
@@ -1795,6 +1828,19 @@ function initCardCarousels() {
       card.addEventListener('mouseenter', stopTimer);
       card.addEventListener('mouseleave', startTimer);
     }
+
+    attachHorizontalSwipe(wrapper, {
+      onStart: stopTimer,
+      onNext: next,
+      onPrev: prev,
+      onEnd: (didSwipe) => {
+        if (didSwipe && card) {
+          card._suppressClick = true;
+          setTimeout(() => { card._suppressClick = false; }, 350);
+        }
+        startTimer();
+      }
+    });
 
     renderSlide();
     startTimer();
@@ -1889,20 +1935,18 @@ function initCaseStudyModal() {
   }
 
   if (modalCarousel) {
-    let touchStartX = 0;
-    modalCarousel.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-    modalCarousel.addEventListener('touchend', (e) => {
-      if (!activeCarouselSlides.length) return;
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 40) {
-        modalSlideIndex = diff > 0
-          ? (modalSlideIndex + 1) % activeCarouselSlides.length
-          : (modalSlideIndex - 1 + activeCarouselSlides.length) % activeCarouselSlides.length;
+    attachHorizontalSwipe(modalCarousel, {
+      onNext: () => {
+        if (!activeCarouselSlides.length) return;
+        modalSlideIndex = (modalSlideIndex + 1) % activeCarouselSlides.length;
+        updateModalCarousel();
+      },
+      onPrev: () => {
+        if (!activeCarouselSlides.length) return;
+        modalSlideIndex = (modalSlideIndex - 1 + activeCarouselSlides.length) % activeCarouselSlides.length;
         updateModalCarousel();
       }
-    }, { passive: true });
+    });
   }
 
   function openModal(id) {
@@ -2009,7 +2053,7 @@ function initCaseStudyModal() {
     portfolioGrid.addEventListener('click', (e) => {
       if (e.target.closest('.card-carousel-btn, .card-dot')) return;
       const card = e.target.closest('.project-card');
-      if (!card) return;
+      if (!card || card._suppressClick) return;
 
       const cardUrl = card.getAttribute('data-url');
       if (cardUrl) {
@@ -2511,33 +2555,17 @@ function initTestimonials() {
       startAutoPlay();
     });
 
-    wrapper.addEventListener('touchstart', (e) => {
-      startX = e.touches[0].clientX;
-      isDragging = true;
-      isPaused = true;
-      stopAutoPlay();
-    }, { passive: true });
-
-    wrapper.addEventListener('touchmove', (e) => {
-      if (!isDragging) return;
-      currentX = e.touches[0].clientX;
-    }, { passive: true });
-
-    wrapper.addEventListener('touchend', () => {
-      if (!isDragging) return;
-      const diffX = startX - currentX;
-      if (Math.abs(diffX) > 40 && currentX !== 0) {
-        if (diffX > 0) {
-          nextSlide();
-        } else {
-          prevSlide();
-        }
+    attachHorizontalSwipe(wrapper, {
+      onStart: () => {
+        isPaused = true;
+        stopAutoPlay();
+      },
+      onNext: nextSlide,
+      onPrev: prevSlide,
+      onEnd: () => {
+        isPaused = false;
+        startAutoPlay();
       }
-      isDragging = false;
-      startX = 0;
-      currentX = 0;
-      isPaused = false;
-      startAutoPlay();
     });
 
     wrapper.addEventListener('mousedown', (e) => {

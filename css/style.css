@@ -1775,7 +1775,10 @@ body.light-mode .project-category {
 /* BODY MODAL OPEN LOCK */
 body.modal-open {
   overflow: hidden !important;
-  touch-action: none;
+}
+
+.modal-content {
+  touch-action: pan-y;
 }
 
 /* CASE STUDY MODAL OVERLAY */
@@ -3071,6 +3074,7 @@ body.light-mode .tinder-card {
   width: 100%;
   overflow: hidden;
   padding: 10px 0 20px;
+  touch-action: pan-y;
 }
 
 .endorsements-track {
@@ -3078,6 +3082,7 @@ body.light-mode .tinder-card {
   width: 100%;
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+  transform-style: flat !important;
 }
 
 .endorsement-card {
@@ -4494,13 +4499,17 @@ body.light-mode .contact-modal-action-btn:hover {
 .card-carousel-wrapper {
   overflow: hidden;
   background: #0d091a;
+  touch-action: pan-y;
+  transform-style: flat !important;
 }
 
 .card-carousel-track {
   display: flex;
   width: 100%;
   height: 100%;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+  transform-style: flat !important;
 }
 
 .card-carousel-track img {
@@ -4509,6 +4518,7 @@ body.light-mode .contact-modal-action-btn:hover {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  transform-style: flat !important;
 }
 
 .carousel-card-badge {
@@ -4605,17 +4615,21 @@ body.light-mode .contact-modal-action-btn:hover {
   background: #0d091a;
   border-radius: 18px;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .modal-carousel-viewport {
   width: 100%;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .modal-carousel-track {
   display: flex;
   width: 100%;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+  transform-style: flat !important;
 }
 
 .modal-carousel-slide {
@@ -4717,6 +4731,10 @@ body.light-mode .contact-modal-action-btn:hover {
 }
 
 @media (max-width: 768px) {
+  .modal-img-container {
+    max-height: none;
+  }
+
   .modal-carousel-slide {
     padding: 10px 14px;
   }
