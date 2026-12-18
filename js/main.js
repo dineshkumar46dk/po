@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScrolling();
   initPortfolio();
   initCardCarousels();
+  initCardBookFlipbooks();
   initCaseStudyModal();
   initContactModal();
   initSkills();
@@ -597,10 +598,14 @@ function initSmoothScrolling() {
 function initPortfolio() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
+  const portfolioGrid = document.querySelector('.portfolio-grid');
 
   if (!filterBtns.length || !projectCards.length) return;
 
   function updatePortfolioDisplay(filterValue, immediate = false) {
+    if (portfolioGrid) {
+      portfolioGrid.classList.toggle('brochure-view', filterValue === 'brochure');
+    }
     projectCards.forEach(card => {
       const rawCategories = card.getAttribute('data-category') || '';
       const categories = rawCategories.split(/\s+/).filter(Boolean);
@@ -1558,6 +1563,143 @@ const caseStudyData = {
     ],
     quote: '"A clean and vibrant logo bringing smart mobility, real-time tracking, and campus transit together in one recognizable mark."'
   },
+  'izone-hms-brochure': {
+    title: 'iZone Technologies — iZone HMS 12-Page Brochure',
+    category: 'Brochure Design',
+    client: 'iZone Technologies',
+    year: '2026',
+    deliverables: '12-Page Product Brochure, Healthcare Portal Visuals, Print-Ready PDF, Interactive 3D Flipbook',
+    img: './assets/images/izone-hms-page-1.jpg',
+    brochurePages: [
+      { img: './assets/images/izone-hms-page-1.jpg', label: '01 Cover', caption: 'Page 01 — Cover: Take Your Hospital To Next Level (iZone HMS)' },
+      { img: './assets/images/izone-hms-page-2.jpg', label: '02 Solution', caption: 'Page 02 — A Complete Healthcare Management Solution & Key Benefits' },
+      { img: './assets/images/izone-hms-page-3.jpg', label: '03 Appointments', caption: 'Page 03 — Appointments Made Simple' },
+      { img: './assets/images/izone-hms-page-4.jpg', label: '04 Reception', caption: 'Page 04 — Reception Portal: Efficient Front Desk Operations' },
+      { img: './assets/images/izone-hms-page-5.jpg', label: '05 Nurse', caption: 'Page 05 — Nurse Portal: Better Coordination in Patient Care' },
+      { img: './assets/images/izone-hms-page-6.jpg', label: '06 Doctor', caption: 'Page 06 — Doctor Portal: Clinical Information at Your Fingertips' },
+      { img: './assets/images/izone-hms-page-7.jpg', label: '07 Lab', caption: 'Page 07 — Laboratory Portal: From Test Requests to Reports' },
+      { img: './assets/images/izone-hms-page-8.jpg', label: '08 Pharmacy', caption: 'Page 08 — Pharmacy Portal: Smarter Medicine Management' },
+      { img: './assets/images/izone-hms-page-9.jpg', label: '09 Billing', caption: 'Page 09 — Billing Portal: Clearer Billing & Financial Control' },
+      { img: './assets/images/izone-hms-page-10.jpg', label: '10 Store', caption: 'Page 10 — Store Portal: Complete Control Over Hospital Supplies' },
+      { img: './assets/images/izone-hms-page-11.jpg', label: '11 Admin', caption: 'Page 11 — Super Administration: One Platform, Complete Oversight' },
+      { img: './assets/images/izone-hms-page-12.jpg', label: '12 Contact', caption: 'Page 12 — Back Cover: Let\'s Connect (iZone Technologies)' }
+    ],
+    overview: 'A comprehensive 12-page multi-portal product brochure crafted for iZone Technologies\' Hospital Management System (iZone HMS), guiding hospital decision-makers through every departmental module in an intuitive, structured reading flow.',
+    problem: 'Hospital software covers nine distinct departmental workflows from Reception to Super Admin, which can feel overwhelming when presented as dense feature lists rather than a clear visual journey.',
+    solution: 'Designed a cohesive 12-page editorial brochure dedicating focused visual spreads to each portal—Appointments, Reception, Nurse, Doctor, Lab, Pharmacy, Billing, Store, and Super Administration—paired with consistent medical-blue branding and scannable benefits.',
+    designElements: [
+      { icon: 'ri-book-open-line', title: '12-Page Editorial Booklet', desc: 'Clean medical-blue and crisp white hierarchy organized department by department.' },
+      { icon: 'ri-hospital-line', title: '9 Dedicated Portal Spreads', desc: 'Clear visual workflows for Appointments, Reception, Nurse, Doctor, Lab, Pharmacy, Billing, Store & Admin.' },
+      { icon: 'ri-list-check-2', title: 'Scannable Key Benefits', desc: 'Numbered steps, module iconography, and highlighted hospital efficiency callouts.' },
+      { icon: 'ri-qr-code-line', title: 'Conversion Back Cover', desc: 'Strong closing headline paired with Trichy branch details and QR quick-connect.' }
+    ],
+    metrics: [
+      'Complete 12-page interactive flipbook covering all 9 HMS operational portals',
+      'Clear module-by-module storytelling built for hospital demos and sales follow-ups',
+      'Print-ready pagination seamlessly adapted into an interactive 3D page-turn showcase'
+    ],
+    quote: '"Every hospital department gets its own clear, visual story—easy to browse cover-to-cover."'
+  },
+  'rifah-conclave-brochure': {
+    title: 'RIFAH Chamber of Commerce — Annual Conclave 2027 Brochure',
+    category: 'Event & Corporate Brochure',
+    client: 'RIFAH Chamber of Commerce (Trichy Chapter)',
+    year: '2027',
+    deliverables: '4-Page Event Brochure, Leadership & Guest Grid, Map & Sponsor Showcase, Interactive 3D Flipbook',
+    img: './assets/images/rifah-conclave-page-1.jpg',
+    brochurePages: [
+      { img: './assets/images/rifah-conclave-page-1.jpg', label: '01 Cover', caption: 'Page 01 — Cover: RAC 2027 — RIFAH Annual Conclave Tiruchirappalli' },
+      { img: './assets/images/rifah-conclave-page-2.jpg', label: '02 Theme', caption: 'Page 02 — About Conclave, SDG 17 Sustainability Theme & Leadership' },
+      { img: './assets/images/rifah-conclave-page-3.jpg', label: '03 Guests', caption: 'Page 03 — Our Esteemed Guests & RIFAH Trichy Chapter Overview' },
+      { img: './assets/images/rifah-conclave-page-4.jpg', label: '04 Sponsors', caption: 'Page 04 — India State Units, TN Chapters, QR Registration & Sponsors' }
+    ],
+    overview: 'A high-impact 4-page event brochure designed for RIFAH Chamber of Commerce\'s Annual Conclave 2027 in Tiruchirappalli, uniting 700+ business participants, 10 keynote speakers, 21 stalls, and sponsor partners under the Sustainability Goal 17 theme.',
+    problem: 'Large business conclaves carry dense details—venue schedules, leadership profiles, esteemed guest speakers, regional chapters, and multi-tier sponsors—that can easily feel cluttered across pages.',
+    solution: 'Crafted a royal-blue and gold visual identity featuring a geometric globe RAC emblem, structured portrait grids for leadership and speakers, custom India/Tamil Nadu chapter maps, and scannable Title, Gold, and Silver sponsor tiers with QR quick links.',
+    designElements: [
+      { icon: 'ri-vip-crown-line', title: 'Royal Blue & Gold Palette', desc: 'Bold executive navy/blue backdrops paired with luminous gold headlines and RAC globe emblem.' },
+      { icon: 'ri-team-line', title: 'Leadership & Guest Spreads', desc: 'Clean gold-framed portrait grids highlighting Keynote Speakers, Chapter Leaders, and VVIPs.' },
+      { icon: 'ri-map-pin-line', title: 'Chapter Footprint Maps', desc: 'Custom highlighted India & Tamil Nadu district maps showcasing active RIFAH units.' },
+      { icon: 'ri-award-line', title: 'Tiered Sponsor & QR Footer', desc: 'Organized Title, Gold & Silver sponsor showcase paired with instant registration QR codes.' }
+    ],
+    metrics: [
+      'Designed for 700+ business delegates, 10 speakers & 21 exhibition stalls',
+      'Optimized from high-res print artwork into crisp lightweight flipbook pages',
+      'Interactive 3D cover-to-back spread flipbook with QR conversion calls-to-action'
+    ],
+    quote: '"Structured executive elegance uniting entrepreneurs, chapters, and sponsors in one crisp 4-page conclave guide."'
+  },
+  'klyrixa-brochure': {
+    title: 'KLYRIXA — 9-Page Digital Agency Company Profile',
+    category: 'Corporate Profile Brochure',
+    client: 'Klyrixa Technologies',
+    year: '2026',
+    deliverables: '9-Page Company Profile Booklet, Service & Process Infographics, Tech Stack Visuals, Interactive 3D Flipbook',
+    img: './assets/images/klyrixa-brochure-page-1.jpg',
+    brochurePages: [
+      { img: './assets/images/klyrixa-brochure-page-1.jpg', label: '01 Cover', caption: 'Page 01 — Cover: KLYRIXA Company Profile — Innovate. Elevate. Empower.' },
+      { img: './assets/images/klyrixa-brochure-page-2.jpg', label: '02 About Us', caption: 'Page 02 — About Us: Creators & Developers Delivering Digital Solutions' },
+      { img: './assets/images/klyrixa-brochure-page-3.jpg', label: '03 Vision & Mission', caption: 'Page 03 — Our Vision & Our Mission' },
+      { img: './assets/images/klyrixa-brochure-page-4.jpg', label: '04 Creative Services', caption: 'Page 04 — Digital Marketing, Ad Shoots, UI/UX & Graphic Designs' },
+      { img: './assets/images/klyrixa-brochure-page-5.jpg', label: '05 Engineering Services', caption: 'Page 05 — Our Services: Web Design, Web Development & Mobile Apps' },
+      { img: './assets/images/klyrixa-brochure-page-6.jpg', label: '06 Why Choose Us', caption: 'Page 06 — Why Choose Us? Quality, Speed & Client-Focused Delivery' },
+      { img: './assets/images/klyrixa-brochure-page-7.jpg', label: '07 Working Process', caption: 'Page 07 — 5-Step Working Process: Understand to Ongoing Support' },
+      { img: './assets/images/klyrixa-brochure-page-8.jpg', label: '08 Tech Stack', caption: 'Page 08 — Technologies We Use: Web, Mobile, Backend & Design Tools' },
+      { img: './assets/images/klyrixa-brochure-page-9.jpg', label: '09 Contact', caption: 'Page 09 — Thank You & Contact Us (Bengaluru, Chennai, Pondicherry)' }
+    ],
+    overview: 'A vibrant 9-page company profile brochure designed for Klyrixa (Innovate. Elevate. Empower.), presenting their agency story, vision & mission, creative and engineering services, 5-step delivery workflow, technology stack, and multi-city contact hubs.',
+    problem: 'Full-service digital agencies offering both creative media production and full-stack software development need a unified company profile that communicates technical credibility and creative flair without feeling dense.',
+    solution: 'Built a cohesive electric-blue and violet editorial system blending crisp geometric graphics, real studio photography, a numbered 5-stage process timeline, and clean technology & branch contact spreads.',
+    designElements: [
+      { icon: 'ri-palette-line', title: 'Electric Blue & Violet System', desc: 'Clean alabaster spreads paired with signature electric-blue to violet gradient accents.' },
+      { icon: 'ri-git-branch-line', title: '5-Step Process Timeline', desc: 'Visual connected-node roadmap from Requirement Understanding to Ongoing Support.' },
+      { icon: 'ri-stack-line', title: 'Full-Stack Tech Grid', desc: 'Unified badge showcase spanning HTML, JS, React, PHP, Python, Firebase, MySQL & Adobe Suite.' },
+      { icon: 'ri-map-pin-2-line', title: 'Multi-City Contact Footer', desc: 'Highlighted Bengaluru headquarters alongside Chennai & Pondicherry presence.' }
+    ],
+    metrics: [
+      'Complete 9-page interactive flipbook covering brand, services, workflow & tech stack',
+      'Optimized from 5000×7072 print master artwork into crisp lightweight flipbook pages',
+      'Responsive 3D spread & mobile single-page navigation with zero blank trailing pages'
+    ],
+    quote: '"Innovating today, transforming tomorrow — presented in a crisp, modern 9-page company profile."'
+  },
+  'izone-kids-brochure': {
+    title: 'iZone Technologies — Smart Minds. Happy Kids. 12-Page Brochure',
+    category: 'EdTech School Program Brochure',
+    client: 'iZone Technologies',
+    year: '2026',
+    deliverables: '12-Page School Program Brochure, Activity & Session Flow Visuals, Print-Ready PDF, Interactive 3D Flipbook',
+    img: './assets/images/kids-brochure-page-1.jpg',
+    brochurePages: [
+      { img: './assets/images/kids-brochure-page-1.jpg', label: '01 Cover', caption: 'Page 01 — Cover: Smart Minds. Happy Kids. (iZone Technologies)' },
+      { img: './assets/images/kids-brochure-page-2.jpg', label: '02 Program', caption: 'Page 02 — A New Approach to Learning & Relaxation' },
+      { img: './assets/images/kids-brochure-page-3.jpg', label: '03 Enrichment', caption: 'Page 03 — Beyond Traditional Classroom Learning' },
+      { img: './assets/images/kids-brochure-page-4.jpg', label: '04 Fun Games', caption: 'Page 04 — Fun Activities: Brain Games, Educational Games & Mindful Breaks' },
+      { img: './assets/images/kids-brochure-page-5.jpg', label: '05 Meaningful', caption: 'Page 05 — Meaningful Learning: Logic, Creative Design & Digital Exploration' },
+      { img: './assets/images/kids-brochure-page-6.jpg', label: '06 Daily Flow', caption: 'Page 06 — One Session Per Day: 4-Stage Structured Learning Flow' },
+      { img: './assets/images/kids-brochure-page-7.jpg', label: '07 Partnership', caption: 'Page 07 — School Support & iZone Technology Partnership Model' },
+      { img: './assets/images/kids-brochure-page-8.jpg', label: '08 Core Skills', caption: 'Page 08 — Creative Thinking, Logic & Mindful Re-Energising' },
+      { img: './assets/images/kids-brochure-page-9.jpg', label: '09 Structure', caption: 'Page 09 — Simple, Structured & School-Friendly Implementation' },
+      { img: './assets/images/kids-brochure-page-10.jpg', label: '10 Smart Digital', caption: 'Page 10 — Your Partner in Smart Digital Experiences' },
+      { img: './assets/images/kids-brochure-page-11.jpg', label: '11 Digital Ethics', caption: 'Page 11 — Digital Responsibility, Ethics & Social Media Awareness' },
+      { img: './assets/images/kids-brochure-page-12.jpg', label: '12 Contact', caption: 'Page 12 — Back Cover: Let\'s Create a Happier Learning Experience Together' }
+    ],
+    overview: 'A vibrant 12-page educational program brochure for iZone Technologies\' Smart Minds. Happy Kids. initiative—showcasing a laptop-based mind relaxation and enrichment curriculum designed for school students.',
+    problem: 'Schools evaluating extracurricular laptop programs need clarity on educational safety, daily session structure, teacher supervision, and student screen-time balance.',
+    solution: 'Crafted a playful yet structured violet-and-amber editorial layout with angled activity ribbons, authentic classroom photography, clear 4-stage session tables, school-partnership checklists, and a dedicated digital ethics spread.',
+    designElements: [
+      { icon: 'ri-sparkling-2-line', title: 'Playful Violet & Amber Theme', desc: 'Vibrant kid-friendly purple, yellow & coral accents balanced against crisp white spreads.' },
+      { icon: 'ri-gamepad-line', title: 'Angled Activity Strips', desc: 'Dynamic diagonal split cards showcasing Brain Games, Creative Design, and Mindful Breaks.' },
+      { icon: 'ri-table-line', title: 'Daily Session & Role Grids', desc: 'Clear 4-stage session timetable alongside iZone vs. School responsibility checklists.' },
+      { icon: 'ri-shield-check-line', title: 'Digital Ethics Spread', desc: 'Dedicated module highlighting online privacy, responsibility, and balanced screen use.' }
+    ],
+    metrics: [
+      'Complete 12-page interactive flipbook compressed from 40.09 MB PDF down to 3.79 MB total JPGs',
+      'Built for school principal presentations, parent briefings & interactive web demos',
+      'Clean closed-to-open adaptive 3D book flipbook across desktop cards, Full View modal & mobile'
+    ],
+    quote: '"Making learning fun, creative and engaging—structured clearly for schools and educators."'
+  },
   'aetheria': {
     title: 'Aetheria Luxury Perfume',
     category: 'Branding & Packaging',
@@ -1765,12 +1907,13 @@ function initCardCarousels() {
 
     let currentSlide = 0;
     const total = slides.length;
+    const countPrefix = wrapper.getAttribute('data-count-prefix') || '';
     let timer = null;
 
     function renderSlide() {
       track.style.transform = `translateX(-${currentSlide * 100}%)`;
       dots.forEach((d, idx) => d.classList.toggle('active', idx === currentSlide));
-      if (countLabel) countLabel.textContent = `${currentSlide + 1} / ${total}`;
+      if (countLabel) countLabel.textContent = `${countPrefix}${currentSlide + 1} / ${total}`;
     }
 
     function next() {
@@ -1847,6 +1990,388 @@ function initCardCarousels() {
   });
 }
 
+function createBookFlipbookController({
+  stageEl,
+  mockupEl,
+  sheetsEl,
+  counterEl = null,
+  captionEl = null,
+  tabsEl = null,
+  dotsEl = null,
+  prevBtn = null,
+  nextBtn = null,
+  singleBreakpoint = 680,
+  compactCounter = false
+}) {
+  let pages = [];
+  let stateIndex = 0;
+  let maxState = 0;
+  let isSpread = singleBreakpoint > 0 ? window.innerWidth > singleBreakpoint : true;
+  let sheets = [];
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragSide = null;
+  let dragSheet = null;
+  let dragProgress = 0;
+  let autoResetTimer = null;
+
+  function clearAutoReturn() {
+    if (autoResetTimer) {
+      clearTimeout(autoResetTimer);
+      autoResetTimer = null;
+    }
+  }
+
+  function scheduleAutoReturn() {
+    clearAutoReturn();
+    if (!pages.length || maxState <= 0 || stateIndex !== maxState) return;
+    autoResetTimer = setTimeout(() => {
+      autoResetTimer = null;
+      if (!pages.length || stateIndex !== maxState || isDragging) return;
+      const prev = stateIndex;
+      stateIndex = 0;
+      updateState(prev);
+    }, 4500);
+  }
+
+  function getMeta(idx) {
+    const total = pages.length;
+    const hasBackCover = total % 2 === 0;
+    if (!isSpread) {
+      const page = pages[idx];
+      return {
+        counter: `Page ${idx + 1} / ${total}`,
+        caption: page ? page.caption : ''
+      };
+    }
+    if (idx === 0) {
+      return {
+        counter: compactCounter ? `Cover 1 / ${total}` : `Cover (1 / ${total})`,
+        caption: pages[0]?.caption || ''
+      };
+    }
+    if (hasBackCover && idx >= maxState) {
+      return {
+        counter: compactCounter ? `Back ${total} / ${total}` : `Back Cover (${total} / ${total})`,
+        caption: pages[total - 1]?.caption || ''
+      };
+    }
+    const leftNum = idx * 2;
+    const rightNum = Math.min(leftNum + 1, total);
+    return {
+      counter: compactCounter ? `Pages ${leftNum}–${rightNum} / ${total}` : `Spread (${leftNum}–${rightNum} / ${total})`,
+      caption: `Inside Spread — ${pages[leftNum - 1]?.label || ''} & ${pages[rightNum - 1]?.label || ''}`
+    };
+  }
+
+  function updateState(prevState = stateIndex) {
+    if (!mockupEl || !pages.length) return;
+    const totalSheets = sheets.length;
+    const hasBackCover = pages.length % 2 === 0;
+
+    if (isSpread) {
+      mockupEl.classList.remove('book-mockup--single', 'state-cover', 'state-spread', 'state-back');
+      if (stateIndex === 0) {
+        mockupEl.classList.add('state-cover');
+      } else if (hasBackCover && stateIndex >= maxState) {
+        mockupEl.classList.add('state-back');
+      } else {
+        mockupEl.classList.add('state-spread');
+      }
+    } else {
+      mockupEl.classList.remove('state-cover', 'state-spread', 'state-back');
+      mockupEl.classList.add('book-mockup--single');
+    }
+
+    const turningIdx = stateIndex > prevState
+      ? prevState
+      : (stateIndex < prevState ? stateIndex : -1);
+
+    sheets.forEach((sheet, idx) => {
+      const isFlipped = idx < stateIndex;
+      sheet.classList.toggle('flipped', isFlipped);
+      sheet.style.transform = '';
+      sheet.style.transition = '';
+
+      const targetZ = isFlipped ? idx + 1 : totalSheets - idx + 2;
+      if (idx === turningIdx) {
+        sheet.style.zIndex = '15';
+        clearTimeout(sheet._zTimer);
+        sheet._zTimer = setTimeout(() => {
+          sheet.style.zIndex = String(targetZ);
+        }, 420);
+      } else {
+        clearTimeout(sheet._zTimer);
+        sheet.style.zIndex = String(targetZ);
+      }
+    });
+
+    const meta = getMeta(stateIndex);
+    if (counterEl) counterEl.textContent = meta.counter;
+    if (captionEl) captionEl.textContent = meta.caption;
+
+    const isBookOpen = isSpread
+      ? (stateIndex > 0 && (!hasBackCover || stateIndex < maxState))
+      : (stateIndex > 0);
+    if (stageEl) {
+      stageEl.classList.toggle('is-book-open', isBookOpen);
+      const parentBookCard = stageEl.closest('.brochure-book-card');
+      if (parentBookCard) {
+        parentBookCard.classList.toggle('is-book-open', isBookOpen);
+      }
+    }
+
+    if (tabsEl) {
+      tabsEl.querySelectorAll('.brochure-page-tab').forEach((tab, idx) => {
+        tab.classList.toggle('active', idx === stateIndex);
+      });
+    }
+    if (dotsEl) {
+      dotsEl.querySelectorAll('.card-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === stateIndex);
+      });
+    }
+
+    scheduleAutoReturn();
+  }
+
+  function flip(step) {
+    if (!pages.length) return;
+    const prevState = stateIndex;
+    const nextState = stateIndex + step;
+    if (nextState < 0) {
+      stateIndex = maxState;
+    } else if (nextState > maxState) {
+      stateIndex = 0;
+    } else {
+      stateIndex = nextState;
+    }
+    updateState(prevState);
+  }
+
+  function buildSheets() {
+    if (!sheetsEl || !pages.length) return;
+    isSpread = singleBreakpoint > 0 ? window.innerWidth > singleBreakpoint : true;
+    sheetsEl.innerHTML = '';
+    sheets = [];
+
+    if (isSpread) {
+      const sheetCount = Math.ceil(pages.length / 2);
+      const hasBackCover = pages.length % 2 === 0;
+      maxState = hasBackCover ? sheetCount : Math.max(sheetCount - 1, 0);
+      for (let i = 0; i < sheetCount; i++) {
+        const frontPage = pages[i * 2];
+        const backPage = pages[i * 2 + 1];
+        const sheet = document.createElement('div');
+        sheet.className = 'book-sheet';
+        sheet.innerHTML = `
+          <div class="book-face front">
+            ${frontPage ? `<img src="${frontPage.img}" alt="${frontPage.caption || ''}">` : ''}
+          </div>
+          <div class="book-face back">
+            ${backPage ? `<img src="${backPage.img}" alt="${backPage.caption || ''}">` : ''}
+          </div>
+        `;
+        sheetsEl.appendChild(sheet);
+        sheets.push(sheet);
+      }
+
+      if (tabsEl) {
+        const tabLabels = ['01 Cover'];
+        for (let s = 1; s < sheetCount; s++) {
+          tabLabels.push(`Spread ${s * 2}–${s * 2 + 1}`);
+        }
+        if (hasBackCover) {
+          tabLabels.push(`${String(pages.length).padStart(2, '0')} Back Cover`);
+        }
+        tabsEl.innerHTML = tabLabels.map((lbl, idx) => `
+          <button type="button" class="brochure-page-tab ${idx === 0 ? 'active' : ''}" data-page="${idx}">${lbl}</button>
+        `).join('');
+      }
+    } else {
+      maxState = pages.length - 1;
+      pages.forEach((p) => {
+        const sheet = document.createElement('div');
+        sheet.className = 'book-sheet';
+        sheet.innerHTML = `
+          <div class="book-face front">
+            <img src="${p.img}" alt="${p.caption || ''}">
+          </div>
+        `;
+        sheetsEl.appendChild(sheet);
+        sheets.push(sheet);
+      });
+
+      if (tabsEl) {
+        tabsEl.innerHTML = pages.map((p, idx) => `
+          <button type="button" class="brochure-page-tab ${idx === 0 ? 'active' : ''}" data-page="${idx}">
+            ${p.label || `Page ${idx + 1}`}
+          </button>
+        `).join('');
+      }
+    }
+
+    if (tabsEl) {
+      tabsEl.querySelectorAll('.brochure-page-tab').forEach(tab => {
+        tab.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const prev = stateIndex;
+          stateIndex = parseInt(tab.getAttribute('data-page')) || 0;
+          updateState(prev);
+        });
+      });
+    }
+
+    if (dotsEl) {
+      dotsEl.innerHTML = Array.from({ length: maxState + 1 }, (_, idx) => `
+        <span class="card-dot ${idx === 0 ? 'active' : ''}" data-page="${idx}"></span>
+      `).join('');
+      dotsEl.querySelectorAll('.card-dot').forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const prev = stateIndex;
+          stateIndex = parseInt(dot.getAttribute('data-page')) || 0;
+          updateState(prev);
+        });
+      });
+    }
+
+    if (stateIndex > maxState) stateIndex = maxState;
+    updateState();
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      flip(-1);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      flip(1);
+    });
+  }
+
+  if (mockupEl) {
+    mockupEl.addEventListener('mousedown', (e) => {
+      if (!pages.length || !isSpread) return;
+      const rect = mockupEl.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      const clickedRightHalf = relX >= rect.width / 2;
+
+      if (clickedRightHalf && stateIndex < maxState) {
+        dragSide = 'next';
+        dragSheet = sheets[stateIndex];
+      } else if (!clickedRightHalf && stateIndex > 0) {
+        dragSide = 'prev';
+        dragSheet = sheets[stateIndex - 1];
+      } else {
+        return;
+      }
+
+      if (!dragSheet) return;
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragProgress = 0;
+      dragSheet.style.transition = 'none';
+      dragSheet.style.zIndex = '20';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging || !dragSheet) return;
+      const halfWidth = Math.max(mockupEl.offsetWidth / 2, 110);
+      const dx = e.clientX - dragStartX;
+      if (dragSide === 'next') {
+        dragProgress = Math.min(Math.max(-dx / halfWidth, 0), 1);
+        dragSheet.style.transform = `rotateY(${-dragProgress * 180}deg)`;
+      } else {
+        dragProgress = Math.min(Math.max(dx / halfWidth, 0), 1);
+        dragSheet.style.transform = `rotateY(${-180 + dragProgress * 180}deg)`;
+      }
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const totalMoved = Math.abs(e.clientX - dragStartX);
+      if (dragSheet) {
+        dragSheet.style.transition = '';
+        dragSheet.style.transform = '';
+      }
+      if (totalMoved < 6 || dragProgress > 0.25) {
+        flip(dragSide === 'next' ? 1 : -1);
+      } else {
+        updateState();
+      }
+      dragSheet = null;
+      dragSide = null;
+      dragProgress = 0;
+    });
+  }
+
+  if (stageEl) {
+    attachHorizontalSwipe(stageEl, {
+      onNext: () => flip(1),
+      onPrev: () => flip(-1)
+    });
+  }
+
+  if (singleBreakpoint > 0) {
+    window.addEventListener('resize', () => {
+      if (!pages.length) return;
+      const shouldBeSpread = window.innerWidth > singleBreakpoint;
+      if (shouldBeSpread !== isSpread) {
+        stateIndex = 0;
+        buildSheets();
+      }
+    }, { passive: true });
+  }
+
+  return {
+    setPages(newPages) {
+      clearAutoReturn();
+      pages = Array.isArray(newPages) ? newPages : [];
+      stateIndex = 0;
+      if (pages.length) {
+        buildSheets();
+      } else {
+        sheets = [];
+        if (sheetsEl) sheetsEl.innerHTML = '';
+      }
+    },
+    flip,
+    hasPages: () => pages.length > 0
+  };
+}
+
+function initCardBookFlipbooks() {
+  const stages = document.querySelectorAll('.card-book-stage[data-brochure-id]');
+  if (!stages.length) return;
+
+  stages.forEach(stageEl => {
+    const brochureId = stageEl.getAttribute('data-brochure-id');
+    const data = caseStudyData[brochureId];
+    if (!data || !data.brochurePages || !data.brochurePages.length) return;
+
+    const ctrl = createBookFlipbookController({
+      stageEl,
+      mockupEl: stageEl.querySelector('.card-book-mockup'),
+      sheetsEl: stageEl.querySelector('.book-sheets-container'),
+      counterEl: stageEl.querySelector('.card-book-counter'),
+      dotsEl: stageEl.querySelector('.card-book-dots'),
+      prevBtn: stageEl.querySelector('.card-book-btn.prev'),
+      nextBtn: stageEl.querySelector('.card-book-btn.next'),
+      singleBreakpoint: 680,
+      compactCounter: true
+    });
+    ctrl.setPages(data.brochurePages);
+  });
+}
+
 function initCaseStudyModal() {
   const modalBackdrop = document.getElementById('modal-backdrop');
   const modalClose = document.getElementById('modal-close');
@@ -1862,8 +2387,45 @@ function initCaseStudyModal() {
   const modalCarouselCounter = document.getElementById('modal-carousel-counter');
   const modalImgBadge = document.getElementById('modal-img-badge');
 
+  const brochureFlipbook = document.getElementById('modal-brochure-flipbook');
+  const bookMockup = document.getElementById('book-mockup');
+  const bookSheetsContainer = document.getElementById('book-sheets-container');
+  const brochurePageCounter = document.getElementById('brochure-page-counter');
+  const brochurePageCaption = document.getElementById('brochure-page-caption');
+  const brochurePageTabs = document.getElementById('brochure-page-tabs');
+  const brochurePrevBtn = document.getElementById('brochure-prev-btn');
+  const brochureNextBtn = document.getElementById('brochure-next-btn');
+
   let activeCarouselSlides = [];
   let modalSlideIndex = 0;
+
+  const modalBookCtrl = brochureFlipbook ? createBookFlipbookController({
+    stageEl: brochureFlipbook,
+    mockupEl: bookMockup,
+    sheetsEl: bookSheetsContainer,
+    counterEl: brochurePageCounter,
+    captionEl: brochurePageCaption,
+    tabsEl: brochurePageTabs,
+    prevBtn: brochurePrevBtn,
+    nextBtn: brochureNextBtn,
+    singleBreakpoint: 680,
+    compactCounter: false
+  }) : null;
+
+  function setupBrochureFlipbook(pages, modalImg) {
+    if (pages && pages.length && brochureFlipbook && modalBookCtrl) {
+      if (modalImg) modalImg.style.display = 'none';
+      if (modalImgBadge) modalImgBadge.style.display = 'none';
+      if (modalCarousel) modalCarousel.style.display = 'none';
+      brochureFlipbook.style.display = 'flex';
+      modalBookCtrl.setPages(pages);
+      return true;
+    }
+
+    if (modalBookCtrl) modalBookCtrl.setPages([]);
+    if (brochureFlipbook) brochureFlipbook.style.display = 'none';
+    return false;
+  }
 
   function updateModalCarousel() {
     if (!modalCarouselTrack || !activeCarouselSlides.length) return;
@@ -1971,7 +2533,12 @@ function initCaseStudyModal() {
     if (modalYear) modalYear.textContent = data.year;
     if (modalDeliverables) modalDeliverables.textContent = data.deliverables;
     if (modalImg) modalImg.src = data.img;
-    setupModalCarousel(data.carouselSlides, modalImg);
+    const isBrochure = setupBrochureFlipbook(data.brochurePages, modalImg);
+    if (!isBrochure) {
+      setupModalCarousel(data.carouselSlides, modalImg);
+    } else {
+      activeCarouselSlides = [];
+    }
     if (modalOverview) modalOverview.textContent = data.overview;
     if (modalProblem) modalProblem.textContent = data.problem;
     if (modalSolution) modalSolution.textContent = data.solution;
@@ -2037,7 +2604,10 @@ function initCaseStudyModal() {
     }
 
     const modalContent = modalBackdrop.querySelector('.modal-content');
-    if (modalContent) modalContent.scrollTop = 0;
+    if (modalContent) {
+      modalContent.classList.toggle('is-brochure-modal', isBrochure);
+      modalContent.scrollTop = 0;
+    }
 
     modalBackdrop.classList.add('active');
     document.body.classList.add('modal-open');
@@ -2051,7 +2621,7 @@ function initCaseStudyModal() {
   const portfolioGrid = document.querySelector('.portfolio-grid');
   if (portfolioGrid) {
     portfolioGrid.addEventListener('click', (e) => {
-      if (e.target.closest('.card-carousel-btn, .card-dot')) return;
+      if (e.target.closest('.card-carousel-btn, .card-dot, .card-book-stage') && !e.target.closest('.card-book-expand')) return;
       const card = e.target.closest('.project-card');
       if (!card || card._suppressClick) return;
 
@@ -2104,6 +2674,12 @@ function initCaseStudyModal() {
   window.addEventListener('keydown', (e) => {
     if (!modalBackdrop.classList.contains('active')) return;
     if (e.key === 'Escape') closeModal();
+    if (modalBookCtrl && modalBookCtrl.hasPages() && e.key === 'ArrowRight') {
+      modalBookCtrl.flip(1);
+    }
+    if (modalBookCtrl && modalBookCtrl.hasPages() && e.key === 'ArrowLeft') {
+      modalBookCtrl.flip(-1);
+    }
     if (activeCarouselSlides.length && e.key === 'ArrowRight') {
       modalSlideIndex = (modalSlideIndex + 1) % activeCarouselSlides.length;
       updateModalCarousel();
