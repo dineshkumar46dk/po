@@ -619,16 +619,19 @@ function initPortfolio() {
       if (isMatch) {
         card.style.display = 'block';
         card.style.visibility = 'visible';
+        const activeTransform = card.classList.contains('brochure-book-card')
+          ? 'none'
+          : 'perspective(1000px) scale(1) translateY(0)';
         if (immediate) {
           card.classList.add('active');
           card.style.opacity = '1';
-          card.style.transform = 'perspective(1000px) scale(1) translateY(0)';
+          card.style.transform = activeTransform;
           card.style.pointerEvents = 'auto';
         } else {
           requestAnimationFrame(() => {
             card.classList.add('active');
             card.style.opacity = '1';
-            card.style.transform = 'perspective(1000px) scale(1) translateY(0)';
+            card.style.transform = activeTransform;
             card.style.pointerEvents = 'auto';
           });
         }
@@ -2257,6 +2260,18 @@ function createBookFlipbookController({
   }
 
   if (mockupEl) {
+    mockupEl.addEventListener('click', (e) => {
+      if (!pages.length || isSpread) return;
+      e.stopPropagation();
+      const rect = mockupEl.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      if (relX < rect.width * 0.35 && stateIndex > 0) {
+        flip(-1);
+      } else {
+        flip(1);
+      }
+    });
+
     mockupEl.addEventListener('mousedown', (e) => {
       if (!pages.length || !isSpread) return;
       const rect = mockupEl.getBoundingClientRect();
@@ -2365,7 +2380,7 @@ function initCardBookFlipbooks() {
       dotsEl: stageEl.querySelector('.card-book-dots'),
       prevBtn: stageEl.querySelector('.card-book-btn.prev'),
       nextBtn: stageEl.querySelector('.card-book-btn.next'),
-      singleBreakpoint: 680,
+      singleBreakpoint: 768,
       compactCounter: true
     });
     ctrl.setPages(data.brochurePages);
@@ -2408,7 +2423,7 @@ function initCaseStudyModal() {
     tabsEl: brochurePageTabs,
     prevBtn: brochurePrevBtn,
     nextBtn: brochureNextBtn,
-    singleBreakpoint: 680,
+    singleBreakpoint: 768,
     compactCounter: false
   }) : null;
 

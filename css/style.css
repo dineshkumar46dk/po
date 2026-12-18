@@ -4087,11 +4087,11 @@ body.light-mode .btn-load-more {
     -webkit-backdrop-filter: blur(6px) !important;
   }
 
-  /* GPU compositing layers for smooth 60fps scrolling */
-  .project-card,
-  .glass-card,
+  /* GPU compositing layers for smooth 60fps scrolling (preserve 3D context on brochure books) */
+  .project-card:not(.brochure-book-card),
+  .glass-card:not(.brochure-book-card),
   .navbar,
-  .modal-content {
+  .modal-content:not(.is-brochure-modal) {
     will-change: transform;
     transform: translateZ(0);
     -webkit-backface-visibility: hidden;
@@ -5065,11 +5065,12 @@ body.light-mode .contact-modal-action-btn:hover {
   opacity: 0.85;
 }
 
-/* Single-Page 3D Book Mockup Mode for Mobile (<= 680px) */
+/* Single-Page 3D Book Mockup Mode for Mobile (<= 768px) */
 .book-mockup.book-mockup--single {
-  width: 264px;
-  height: 352px;
-  transform: rotateX(3deg) !important;
+  width: min(260px, 100%);
+  height: auto;
+  aspect-ratio: 0.707 / 1;
+  transform: none !important;
 }
 
 .book-mockup.book-mockup--single .book-hardcover {
@@ -5146,7 +5147,7 @@ body.light-mode .contact-modal-action-btn:hover {
   box-shadow: 0 4px 14px rgba(217, 70, 239, 0.35);
 }
 
-@media (max-width: 900px) and (min-width: 681px) {
+@media (max-width: 900px) and (min-width: 769px) {
   .modal-brochure-flipbook {
     width: min(410px, 100%);
   }
@@ -5161,10 +5162,16 @@ body.light-mode .contact-modal-action-btn:hover {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 768px) {
+  .modal-content.is-brochure-modal {
+    width: 96% !important;
+    max-width: 560px !important;
+    padding: 18px 14px !important;
+  }
+
   .modal-brochure-flipbook,
   .modal-brochure-flipbook.is-book-open {
-    width: 100%;
+    width: 100% !important;
   }
 
   .brochure-flip-hint {
@@ -5172,12 +5179,13 @@ body.light-mode .contact-modal-action-btn:hover {
   }
 
   .brochure-flip-stage {
-    padding: 18px 40px 22px;
+    padding: 16px 42px 20px !important;
   }
 
   .book-mockup.book-mockup--single {
-    width: 280px !important;
-    height: 396px !important;
+    width: min(260px, 100%) !important;
+    height: auto !important;
+    aspect-ratio: 0.707 / 1;
   }
 
   .brochure-page-tab {
@@ -5187,9 +5195,12 @@ body.light-mode .contact-modal-action-btn:hover {
 }
 
 @media (max-width: 420px) {
+  .brochure-flip-stage {
+    padding: 14px 36px 18px !important;
+  }
+
   .book-mockup.book-mockup--single {
-    width: 244px !important;
-    height: 345px !important;
+    width: min(226px, 100%) !important;
   }
 }
 
@@ -5244,7 +5255,6 @@ body.light-mode .contact-modal-action-btn:hover {
   background:
     radial-gradient(ellipse at 50% 54%, rgba(124, 58, 237, 0.28) 0%, rgba(13, 9, 26, 0.96) 72%),
     linear-gradient(180deg, #0b0816 0%, #130d26 100%);
-  transform-style: preserve-3d;
 }
 
 .card-book-topbar {
@@ -5459,7 +5469,7 @@ body.light-mode .contact-modal-action-btn:hover {
   text-overflow: ellipsis;
 }
 
-@media (max-width: 900px) and (min-width: 681px) {
+@media (max-width: 900px) and (min-width: 769px) {
   .project-card.brochure-book-card {
     width: 316px;
     height: 468px;
@@ -5475,17 +5485,27 @@ body.light-mode .contact-modal-action-btn:hover {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 768px) {
+  .portfolio-grid.brochure-view {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 20px !important;
+  }
+
   .project-card.brochure-book-card,
   .project-card.brochure-book-card.is-book-open {
-    width: min(344px, 100%);
-    height: 482px;
+    width: min(380px, 100%) !important;
+    height: 472px !important;
+    margin: 0 auto;
+    transform: none !important;
   }
 
   .project-card.brochure-book-card .card-book-stage {
     inset: 0 0 86px 0;
     height: calc(100% - 86px);
-    padding: 36px 14px 26px;
+    padding: 40px 42px 28px;
   }
 
   .project-card.brochure-book-card .project-overlay {
@@ -5494,21 +5514,27 @@ body.light-mode .contact-modal-action-btn:hover {
   }
 
   .book-mockup.card-book-mockup.book-mockup--single {
-    width: 244px !important;
-    height: 345px !important;
+    width: min(216px, 100%) !important;
+    height: auto !important;
+    aspect-ratio: 0.707 / 1;
+    max-height: 100%;
   }
 }
 
 @media (max-width: 420px) {
   .project-card.brochure-book-card,
   .project-card.brochure-book-card.is-book-open {
-    width: 100%;
-    height: 454px;
+    width: 100% !important;
+    height: 446px !important;
+  }
+
+  .project-card.brochure-book-card .card-book-stage {
+    padding: 38px 38px 26px;
   }
 
   .book-mockup.card-book-mockup.book-mockup--single {
-    width: 222px !important;
-    height: 314px !important;
+    width: min(198px, 100%) !important;
+    height: auto !important;
   }
 
   .card-book-btn {
